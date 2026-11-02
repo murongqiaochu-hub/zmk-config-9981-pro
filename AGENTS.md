@@ -6,7 +6,7 @@
 - 固件称谓统一为 **v2.3.4-daily 纯键鼠日用收口版（待蓝牙实测）**，手册 `v2.3.4.1`。完整基线 `11ee89eee92969a15f75a0d5848c38c6a2c2ce15`；功能源码 `bba36b607e0f90401f1840b6a2f897d347f5df52`。移除手柄生产实现、USB/BLE接口、报告、behavior、虚拟杆、构建接线及触板独占门；不是仅关开关，不整板恢复出厂。
 - 仅MEDIA层3恢复 `72c0cee8cb0dbd9e14e692a96d9ef3726bcc73e8` 两份原键图的42绑定：39个`&none`，P35($)/P40(SYM)/P41(右aA)为`&to DEFAULT`；无透明回落。历史完整来源与逐位置表见[日用说明](<docs/daily_keymouse.md>)。None只指绑定，不授权关闭传感器或删除P37/P41等物理监听。
 - DEFAULT/SYM/UPPER三层126绑定、Z五档独立记忆、指针滤波/削峰/BLE积压合并、滚轮固定档/半速/临时覆盖、M鼠标翻转、aA仲裁、组合Ctrl、轻拍原参数、两灯保存器和v2.3.1 USB快照修复保留。MEDIA仍为约3.6秒慢呼吸，不能抄72c历史快闪；不可整份回退旧keymap。
-- 蓝牙键鼠是本轮实机目标。当前源码回归、冻结旧版回归、真实ARM/ELF/UF2、交付、刷入与用户验收分记；构建源/运行号/UF2目前待真实结果，不沿用旧PASS，不在实机前宣称稳定。服务布局改变也不能承诺主机旧缓存无影响；不清配对/settings、不改主机。
+- 蓝牙键鼠是本轮实机目标。当前源码76个C执行/13范围反例、隔离冻结旧回归、CI当前CMake32/3负例和历史CMake32/9负例通过；本机CMake缺工具的SKIP单列。真实构建e7f8610365438d1bc731e196d4b0ed1cb3ebd7cf / Run41402257838成功；下载终验1HIDS/22属性/196B Map、0手柄符号、73配置/1168项Kconfig/完整DTS、6实际ELF破坏反例通过。UF2 600576B，SHA-256 d53da7fe05ac1bbc28f0b8dc4e902e305e32bbccc41165acfaa0b49385a8d028。软件、交付、刷入与用户验收分记；未实机，不称稳定。服务布局改变也不能承诺主机旧缓存无影响；不清配对/settings、不改主机。
 - 现行正文：[使用说明书](<docs/9981Pro_使用说明书.md>)；范围/42键/短步骤/验证状态：[日用说明](<docs/daily_keymouse.md>)。手册、四图、manifest及PDF/Word/HTML须同批同步，旧手柄图不能作为当前图；历史原稿与产物保留，不冒充现行玩法。
 - 本批共享写范围：文档协作者仅本文件、[README](<README.md>)、[变更记录](<CHANGELOG.txt>)、[使用说明书](<docs/9981Pro_使用说明书.md>)和[日用说明](<docs/daily_keymouse.md>)；不改config/tests/tools/manifest/图、不构建、不推送、不导出。父负责生产源、集成、manifest、四图、三格式和真实构建；测试协作者仅新增daily测试，原tests/oracle/SDK fixture冻结。维护命令本身不扩大授权。
 
