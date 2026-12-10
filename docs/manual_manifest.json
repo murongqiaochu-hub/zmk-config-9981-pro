@@ -1,14 +1,14 @@
 {
   "manual_version": "2.3.5.1",
   "manual_date": "2026-12-10",
-  "updated": "2026-12-10T14:58:25+08:00",
+  "updated": "2026-12-10T15:00:42+08:00",
   "source_commit": "b173626d0812e62293c4c86fdb8670290e6f2d92",
   "reference_delivery_commit": "65d25f97ea31fd0b9233d729806348047d4dd39d",
   "source_run": 48490811392,
   "device_tested": false,
   "review_note": "v2.3.5-daily仅追加3项nRF52840 BLE控制器配置修复清槽/重配对延迟准备断言；逐槽清槽步骤、连接排错、版本/回退与graceful skip边界已写入第18/19/21/23/25章，键图四层未变。",
   "manual": "docs/9981Pro_使用说明书.md",
-  "manual_sha256": "d7ca3428915179bb1639ed9efbf6d9f4944c44b962c7f3e3b0d62f2d3dcdf741",
+  "manual_sha256": "b92105b319fbbb0406f2ca4273886f8f9818247808ca026c8e5cdc4c26687e95",
   "source_sha256": {
     "config/bbp9981.conf": "1c60b44bb5551fd01708a6d3970fd6b3bb5c88c339809ff64b8966f6e3a93ffc",
     "config/bbp9981.keymap": "e6623d496f2975e5669dd66cd2a029f4d75caafd0e8fc5f92b2432f240ab5f10",
