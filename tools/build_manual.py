@@ -11,6 +11,7 @@ import datetime as dt
 import hashlib
 import html
 import json
+import os
 import re
 import subprocess
 import sys
@@ -21,7 +22,7 @@ DOC = ROOT / 'docs/9981Pro_使用说明书.md'
 MANIFEST = ROOT / 'docs/manual_manifest.json'
 KEYMAP = ROOT / 'config/bbp9981.keymap'
 LAYOUT = ROOT / 'config/boards/arm/bbp9981/bbp9981-layouts.dtsi'
-FONT = Path('/usr/share/fonts/opentype/sourcehan/SourceHanSansSC-Regular.otf')
+FONT = Path(os.environ.get('MANUAL_FONT', '/usr/share/fonts/opentype/sourcehan/SourceHanSansSC-Regular.otf'))
 LAYERS = ['default', 'sym', 'upper', 'media']
 DIAGRAM_NAMES = ['01_普通层', '02_SYM层', '03_aA层', '04_MEDIA层']
 CAPS = ['左肩', '右肩', '通话', '黑莓', '触板', '返回', '结束'] + list('QWERTYUIOP') + list('ASDFGHJKL') + ['←', 'alt'] + list('ZXCVBNM') + ['$', 'Enter', '左aA', '0', 'Space', 'SYM', '右aA']

@@ -1,6 +1,6 @@
 # 9981 Pro 纯键鼠日用收口
 
-**v2.3.4-daily 纯键鼠日用收口版（待蓝牙实测）** · 手册 **v2.3.4.1** · 2026-11-02
+**v2.3.5-daily BLE 重连修复版（待实机）** · 手册 **v2.3.5.1** · 2026-12-10
 
 **手柄永久移除；保留完整 11ee89e 的键鼠、触板和灯控，只将曾被占用的 MEDIA 恢复为原默认。** 这不是整板恢复出厂，不是退回旧版键鼠玩法；收口不等于已经刷入或获得实机稳定性认证，不继续手柄候选迭代。
 
@@ -9,20 +9,32 @@
 | 项目 | 本轮记录 |
 | --- | --- |
 | 完整功能基线 | `11ee89eee92969a15f75a0d5848c38c6a2c2ce15` |
-| 本轮功能源码 | `bba36b607e0f90401f1840b6a2f897d347f5df52` |
+| 本轮功能源码 | `b173626d0812e62293c4c86fdb8670290e6f2d92` |
+| v2.3.4-daily 功能源（历史） | `bba36b607e0f90401f1840b6a2f897d347f5df52` |
 | MEDIA 原默认来源 | `72c0cee8cb0dbd9e14e692a96d9ef3726bcc73e8` |
-| 生产源码变更 | 21 个配置路径：8 个修改、13 个手柄专用文件删除；仅移除手柄接线、实现和独占门，并恢复 MEDIA |
-| 非 MEDIA 键位 | DEFAULT / SYM / UPPER 共 126 个绑定沿用完整 11ee89e |
-| 当前软件回归 | 当前76个C可执行编译/运行（含5个预期失败反例）、13个范围反例通过；父侧当前回归另跑exit0，隔离完整11ee89e旧回归单列通过。CI真实执行当前CMake32组合、deferred diagnostics及3负例通过；冻结历史CMake32及9负例也通过。本机无CMake的SKIP记录保留 |
-| ARM 构建提交 | `e7f8610365438d1bc731e196d4b0ed1cb3ebd7cf`，配置与功能源码bba36b6完全一致 |
-| 构建运行号 | [Run 41402257838](<https://github.com/murongqiaochu-hub/zmk-config-9981-pro/actions/runs/41402257838>)：regression / build均成功，2026-11-02 14:52:50+08:00完成；仅新分支，不发布、不归档回推 |
-| UF2 | 包内`01_9981Pro_纯键鼠_v2.3.4-daily.uf2`；600576B / 1173块，family `0xada52840`，`[0x1000,0x4a500)`；SHA-256 `d53da7fe05ac1bbc28f0b8dc4e902e305e32bbccc41165acfaa0b49385a8d028` |
-| 实际ARM / 下载终验 | 73份配置、1168项Kconfig及完整DTS通过；恰1个HIDS/22属性/196B stock Map，手柄链接符号0；PnP `01501d5e610100`不变；300127个ELF有效FLASH字节逐字节对应UF2；6个实际ELF破坏反例均拒绝 |
-| 实际内存占用 | FLASH 300136B / 844KiB；RAM 84814B / 256KiB（来自该次ARM链接输出，不是估算） |
+| 本版生产变更 | `config/bbp9981.conf` 仅追加 3 项 nRF52840 BLE 控制器配置：`CONFIG_BT_CTLR_ADVANCED_FEATURES=y`、`CONFIG_BT_CTLR_ASSERT_OVERHEAD_START=n`、`CONFIG_SOC_FLASH_NRF_PARTIAL_ERASE=y`；键图、灯光、指针、轻拍、硬件属性与设置格式不变 |
+| 非 MEDIA 键位 | DEFAULT / SYM / UPPER 共 126 个绑定沿用完整 11ee89e；MEDIA 仍为 39 None＋3 出口 |
+| 当前软件回归 | 当前 C 主机回归、范围闸与冻结历史回归按本轮真实结果记录；新增 `daily_ble_overhead_guard` 主机合同测试，验证基线 `ASSERT_OVERHEAD_START=y` 会 fatal、本版 `n` 会跳过延迟事件 |
+| ARM 构建提交 | `@@BUILD_COMMIT@@`（构建成功后填写） |
+| 构建运行号 | [Run @@RUN_ID@@](<https://github.com/murongqiaochu-hub/zmk-config-9981-pro/actions/runs/@@RUN_ID@@>)：regression / build结果待本轮填写；仅新分支，不发布、不归档回推 |
+| UF2 | 包内 `01_9981Pro_v2.3.5-daily_BLE重连修复.uf2`；`@@UF2_BYTES@@`B / `@@UF2_BLOCKS@@`块，family `0xada52840`，地址 `@@UF2_RANGE@@`；SHA-256 `@@UF2_SHA@@` |
+| 实际ARM / 下载终验 | 待本轮构建：73份配置、Kconfig与完整DTS核对；恰1个HIDS/22属性/196B stock Map，手柄链接符号0；ELF有效FLASH字节逐字节对应UF2 |
+| 实际内存占用 | 待本轮ARM链接输出填写，不估算 |
 | 四图与三种导出 | 四图按本批4×42绑定同步；PDF / Word / 离线HTML从同一正文导出，实际排版与完整性数据见随包验收记录；不沿用旧手柄图 |
-| 本轮实机 | 尚无本版蓝牙键鼠验收；不以 USB、host 模拟或构建通过代替 |
+| 上一版用户反馈 | v2.3.4-daily 于 2026-11-02 15:51 获用户报告蓝牙键鼠实测成功并作为默认日用版；仅用户报告，不扩成平台逐项验收 |
+| 本轮实机 | 尚无 v2.3.5-daily 实机验收；不以 USB、host 模拟或构建通过代替 |
 
 2026-11-02 14:23，用户对上一轮 `51fe33a` 候选反馈仍失败，并永久放弃手柄。**具体失败范围尚不明确**，不能擅自写成“只有手柄失败”或“所有平台键鼠都失败”；也不能把该反馈当成本轮纯键鼠收口版的验收结果。旧 `79b7b7c` 的键鼠正面反馈、其他版本的有限改善与构建结果只属于其历史版本。
+
+## 1.1 v2.3.5 为什么修、修了什么
+
+**用户 2026-12-10 现象：** Mac 蓝牙列表仍显示 `bbp9981`，点连接一直转圈；此前做过按住右下 aA＋四个顶部功能键逐个双击触板清槽，再在 Mac 取消配对；有一次重启键盘恢复连接，之后再重启又断开/连不上。
+
+**证据链：** v2.3.4-daily 的构建基线使用 ZMK v0.3.0 + Zephyr v3.5.0+zmk-fixes。该 Zephyr 的 `CONFIG_BT_CTLR_ASSERT_OVERHEAD_START` 默认 `y`，且位于隐藏的“Advanced features”菜单；未显式关闭时，`lll_peripheral.c` 的 `LL_ASSERT_OVERHEAD()` 在无线电事件准备延迟时会走 `LL_ASSERT_MSG(false, ...)`，即整机致命停机。清槽时的 `bt_unpair`/`settings_save_one` 和重新配对时的 bond 写入会触发 NVS/flash 页擦除；nRF52 页擦除默认阻塞，若正好压到 BLE 连接事件准备窗口，就会触发该断言。主机侧看到的是缓存的 `bbp9981` 与无限“连接中”，键盘本身已经停机；只有硬件复位能恢复。上游 ZMK issue #3331 报告了同一 nRF52840 + macOS + 清 bond 重配对场景，修复建议正是本版三项配置。
+
+**修复：** `CONFIG_BT_CTLR_ASSERT_OVERHEAD_START=n` 让延迟准备被跳过；`CONFIG_BT_CTLR_ADVANCED_FEATURES=y` 保证该符号可生效；`CONFIG_SOC_FLASH_NRF_PARTIAL_ERASE=y` 把页擦除切成小片，降低再次触发概率。最坏情况是短暂卡顿/断开，不再是整机停机。该修复不改变键位、灯光、指针、轻拍、MEDIA 或设置格式，也不自动清配对。
+
+**回退：** v2.3.4-daily 原件（600576B / 1173块，SHA-256 `d53da7fe05ac1bbc28f0b8dc4e902e305e32bbccc41165acfaa0b49385a8d028`）保留；不用旧版覆盖新分支。
 
 ## 2. 日常键鼠最短步骤
 

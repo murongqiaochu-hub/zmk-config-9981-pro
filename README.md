@@ -2,14 +2,15 @@
 
 ZMK firmware configuration for the 9981 Pro / P9981 keyboard with optical trackpad (`bbp9981`, not Air).
 
-## 当前：纯键鼠日用收口
+## 当前：纯键鼠日用 · BLE 重连修复
 
-**2026-11-02 · v2.3.4-daily 纯键鼠日用收口版（待蓝牙实测）· 手册 v2.3.4.1。** 用户于14:23永久放弃手柄。本轮从完整 `11ee89eee92969a15f75a0d5848c38c6a2c2ce15` 收口，功能源码为 `bba36b607e0f90401f1840b6a2f897d347f5df52`：移除全部手柄生产实现与接线，仅将曾被占用的 MEDIA 恢复为原默认，不重置其他已认可键鼠、触板、灯控或保存设置。
+**2026-12-10 · v2.3.5-daily BLE 重连修复版（待实机）· 手册 v2.3.5.1。** 在 v2.3.4-daily 日用收口基础上，功能源码 `b173626d0812e62293c4c86fdb8670290e6f2d92` 只做最小 BLE 控制器修复：`CONFIG_BT_CTLR_ADVANCED_FEATURES=y`、`CONFIG_BT_CTLR_ASSERT_OVERHEAD_START=n`、`CONFIG_SOC_FLASH_NRF_PARTIAL_ERASE=y`。目的是避免清槽/重配对时 NVS 写入触发 nRF52840 `lll_peripheral.c` 延迟准备断言而整机停机；键位、灯光、指针、轻拍、MEDIA 与设置格式均不变。用户 2026-11-02 曾报告 v2.3.4-daily 蓝牙键鼠实测成功并作为默认日用版（仅用户报告）；本版尚未实机，不称稳定。
 
 - **MEDIA：39个 `&none`＋3个 `&to DEFAULT`。** $/P35、SYM/P40、右下aA/P41回普通层；其余无绑定输出，不透明回落。真源 `72c0cee8cb0dbd9e14e692a96d9ef3726bcc73e8` 的两份原键图和历史手册已交叉核实；完整42位置与来源见[日用说明](<docs/daily_keymouse.md>)。None不等于关闭传感器或P37/P41等物理监听。
 - **其余三层126绑定保留。** Z五档记忆、相对指针滤波/削峰/BLE≤10ms积压合并、固定方向锁轮、aA仲裁、鼠标翻转、轻拍原参数、v2.3.1 USB轻拍快照修复不回退。
 - **灯光仍用已认可的新玩法。** UPPER X/V/N控制键盘灯减/开关/加，C/B控制触板灯减/加；MEDIA约3.6秒慢呼吸，不恢复旧快闪。两路亮度与Z档位独立保存。
-- **蓝牙键鼠是验收目标。** 构建`e7f8610365438d1bc731e196d4b0ed1cb3ebd7cf`、Run41402257838的regression/ARM均成功；当前76个C执行、13范围反例、CI CMake32及3负例、下载后1HIDS/196B Map/6个ELF破坏反例通过。UF2为600576B，SHA-256 `d53da7fe05ac1bbc28f0b8dc4e902e305e32bbccc41165acfaa0b49385a8d028`，完整记录见[本轮状态](<docs/daily_keymouse.md>)。未获本版蓝牙实机结论，不称“稳定已验”或全平台通过。
+- **BLE 修复是唯一固件变更。** `config/bbp9981.conf` 追加三项控制器配置；上游 ZMK issue #3331 同场景为 nRF52840＋macOS＋清 bond 重配对触发 `LL_ASSERT_OVERHEAD`。本版把它变成可恢复的跳过事件，并启用 flash 部分擦除；仍需实机确认。
+- **v2.3.4-daily 仍是精确回退件。** 构建`e7f8610365438d1bc731e196d4b0ed1cb3ebd7cf`、Run41402257838；UF2 600576B / 1173块，SHA-256 `d53da7fe05ac1bbc28f0b8dc4e902e305e32bbccc41165acfaa0b49385a8d028`。新 UF2 的 SHA、块数和地址以本轮[日用说明](<docs/daily_keymouse.md>)构建记录为准。
 - 上一轮 `51fe33a` 候选在2026-11-02 14:23获用户“仍失败”反馈，具体失败范围未知，不猜成仅手柄或全部键鼠失败；不外推到本版。不再研发、测试或发布手柄路线。
 
 ## 使用与维护入口

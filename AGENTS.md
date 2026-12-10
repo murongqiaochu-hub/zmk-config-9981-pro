@@ -1,6 +1,14 @@
 # 9981 Pro 固件：开发与说明书维护规则
 
-## 当前合同：纯键鼠日用收口（2026-11-02）
+## 当前合同：v2.3.5-daily BLE 重连修复（2026-12-10）
+
+- 用户2026-12-10报告Mac蓝牙可见`bbp9981`但点连接一直转圈；此前清过四个槽并在Mac取消配对，一次重启恢复后再重启又断。v2.3.4-daily曾于2026-11-02获用户报告蓝牙键鼠实测成功并作为默认日用版（仅用户报告，不扩成平台逐项验收）。
+- 根因是ZMK v0.3.0固定Zephyr v3.5.0+zmk-fixes的`CONFIG_BT_CTLR_ASSERT_OVERHEAD_START=y`（隐藏Advanced features符号），清槽/重配对的NVS/flash页擦除可令`lll_peripheral.c`延迟准备走致命断言；上游ZMK issue #3331同场景记录修复。不是仅凭猜测改代码，也不把清槽流程单独当根因。
+- 功能源码`b173626d0812e62293c4c86fdb8670290e6f2d92`，基线`codex/keymouse-daily-20261102`/`4a664f9`；生产仅`config/bbp9981.conf`追加`CONFIG_BT_CTLR_ADVANCED_FEATURES=y`、`CONFIG_BT_CTLR_ASSERT_OVERHEAD_START=n`、`CONFIG_SOC_FLASH_NRF_PARTIAL_ERASE=y`。不改键图、灯光、指针、轻拍、MEDIA、硬件属性或设置格式。
+- 补`tests/daily_ble_overhead_guard.py/.c`主机合同测试并纳入`run_daily_keymouse_tests.py`；同批同步说明书v2.3.5.1、README、CHANGELOG与manifest；PDF/Word/离线HTML从同一正文导出。精确回退仍v2.3.4-daily（SHA`d53da7fe05ac1bbc28f0b8dc4e902e305e32bbccc41165acfaa0b49385a8d028`）。
+- 沿用用户“以后都直接构建”授权：仅版本专属新候选分支`codex/keymouse-daily-ble-reconnect-20261210`、必要时既有Actions ARM构建、下载与UF2独立校验；不推稳定/发布分支、不自动归档、不刷写、不清配对/擦settings、不改主机。源码、构建、交付、刷入、实机验收分记。
+
+## 历史合同：v2.3.4-daily 纯键鼠日用收口（2026-11-02，当前修复任务的上游基线）
 
 - 用户2026-11-02 14:23对上一轮 `51fe33a` 候选反馈仍失败，具体失败范围未知，不猜只有手柄或全部键鼠失败；用户永久放弃手柄，不继续手柄研发、调参或发布路线。旧文档中的当时授权与“当前”不覆盖本条。
 - 固件称谓统一为 **v2.3.4-daily 纯键鼠日用收口版（待蓝牙实测）**，手册 `v2.3.4.1`。完整基线 `11ee89eee92969a15f75a0d5848c38c6a2c2ce15`；功能源码 `bba36b607e0f90401f1840b6a2f897d347f5df52`。移除手柄生产实现、USB/BLE接口、报告、behavior、虚拟杆、构建接线及触板独占门；不是仅关开关，不整板恢复出厂。
