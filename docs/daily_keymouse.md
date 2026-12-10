@@ -15,11 +15,11 @@
 | 本版生产变更 | `config/bbp9981.conf` 仅追加 3 项 nRF52840 BLE 控制器配置：`CONFIG_BT_CTLR_ADVANCED_FEATURES=y`、`CONFIG_BT_CTLR_ASSERT_OVERHEAD_START=n`、`CONFIG_SOC_FLASH_NRF_PARTIAL_ERASE=y`；键图、灯光、指针、轻拍、硬件属性与设置格式不变 |
 | 非 MEDIA 键位 | DEFAULT / SYM / UPPER 共 126 个绑定沿用完整 11ee89e；MEDIA 仍为 39 None＋3 出口 |
 | 当前软件回归 | 当前 C 主机回归、范围闸与冻结历史回归按本轮真实结果记录；新增 `daily_ble_overhead_guard` 主机合同测试，验证基线 `ASSERT_OVERHEAD_START=y` 会 fatal、本版 `n` 会跳过延迟事件 |
-| ARM 构建提交 | `@@BUILD_COMMIT@@`（构建成功后填写） |
-| 构建运行号 | [Run @@RUN_ID@@](<https://github.com/murongqiaochu-hub/zmk-config-9981-pro/actions/runs/@@RUN_ID@@>)：regression / build结果待本轮填写；仅新分支，不发布、不归档回推 |
-| UF2 | 包内 `01_9981Pro_v2.3.5-daily_BLE重连修复.uf2`；`@@UF2_BYTES@@`B / `@@UF2_BLOCKS@@`块，family `0xada52840`，地址 `@@UF2_RANGE@@`；SHA-256 `@@UF2_SHA@@` |
-| 实际ARM / 下载终验 | 待本轮构建：73份配置、Kconfig与完整DTS核对；恰1个HIDS/22属性/196B stock Map，手柄链接符号0；ELF有效FLASH字节逐字节对应UF2 |
-| 实际内存占用 | 待本轮ARM链接输出填写，不估算 |
+| ARM 构建提交 | `65d25f97ea31fd0b9233d729806348047d4dd39d`，config 与功能源码 b173626 一致 |
+| 构建运行号 | [Run 48490811392](<https://github.com/murongqiaochu-hub/zmk-config-9981-pro/actions/runs/48490811392>)：regression / build均成功，2026-12-10 14:55:28+08:00完成；仅新分支，不发布、不归档回推 |
+| UF2 | 包内 `01_9981Pro_v2.3.5-daily_BLE重连修复.uf2`；`600576`B / `1173`块，family `0xada52840`，地址 `[0x1000,0x4a500)`；SHA-256 `81537e7187f5b173512a40e8c1730596bd058f18769edef88e28bf6004819996` |
+| 实际ARM / 下载终验 | 73份配置、1170项Kconfig及完整DTS核对；恰1个HIDS/22属性/196B stock Map，手柄链接符号0；PnP `01501d5e610100`；300019个ELF有效FLASH字节逐字节对应UF2；6个实际ELF破坏反例均拒绝 |
+| 实际内存占用 | FLASH 300036B / 844KiB；RAM 84822B / 256KiB（来自该次ARM链接输出，不是估算） |
 | 四图与三种导出 | 四图按本批4×42绑定同步；PDF / Word / 离线HTML从同一正文导出，实际排版与完整性数据见随包验收记录；不沿用旧手柄图 |
 | 上一版用户反馈 | v2.3.4-daily 于 2026-11-02 15:51 获用户报告蓝牙键鼠实测成功并作为默认日用版；仅用户报告，不扩成平台逐项验收 |
 | 本轮实机 | 尚无 v2.3.5-daily 实机验收；不以 USB、host 模拟或构建通过代替 |

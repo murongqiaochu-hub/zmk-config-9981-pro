@@ -1,3 +1,11 @@
+# v2.3.5-daily BLE 重连修复（2026-12-10）
+
+- 用户2026-12-10报告Mac蓝牙可见`bbp9981`但点连接一直转圈；此前清过四个槽并在Mac取消配对，一次重启恢复、之后再重启又断。根因是v2.3.4-daily所用Zephyr v3.5.0+zmk-fixes的`CONFIG_BT_CTLR_ASSERT_OVERHEAD_START=y`（隐藏Advanced features符号）；清槽/重配对的NVS/flash页擦除可令`lll_peripheral.c`无线电准备延迟走致命断言。上游ZMK issue #3331同场景记录修复。
+- 功能源码`b173626d0812e62293c4c86fdb8670290e6f2d92`，基线`codex/keymouse-daily-20261102`/`4a664f9`；候选分支`codex/keymouse-daily-ble-reconnect-20261210`。生产仅`config/bbp9981.conf`追加`CONFIG_BT_CTLR_ADVANCED_FEATURES=y`、`CONFIG_BT_CTLR_ASSERT_OVERHEAD_START=n`、`CONFIG_SOC_FLASH_NRF_PARTIAL_ERASE=y`；键图、灯光、指针、轻拍、MEDIA与设置格式不变。
+- 构建`65d25f97ea31fd0b9233d729806348047d4dd39d` / [Run48490811392](<https://github.com/murongqiaochu-hub/zmk-config-9981-pro/actions/runs/48490811392>)：regression与build成功；1HIDS/22属性/196B Map，0手柄符号，PnP `01501d5e610100`，73配置/1170 Kconfig/完整DTS；FLASH 300036B、RAM 84822B。新增`tests/daily_ble_overhead_guard.py/.c`主机合同测试并纳入CI。
+- [唯一推荐UF2](</vol1/1000/agent/output/1210/144323_9981键盘BLE重连修复/07_9981Pro_v2.3.5-daily_BLE重连修复.uf2>)：600576B / 1173块，family `0xada52840`，`[0x1000,0x4a500)`，SHA-256 `81537e7187f5b173512a40e8c1730596bd058f18769edef88e28bf6004819996`。精确回退为v2.3.4-daily原件：600576B / 1173块，SHA-256 `d53da7fe05ac1bbc28f0b8dc4e902e305e32bbccc41165acfaa0b49385a8d028`（由e7f8610同分支重放，Run48490225457校验一致）。
+- 说明书v2.3.5.1同批同步（第18/19/21/23/25章）；PDF/Word/离线HTML与四图已导出。**未刷写、未实机验收**；不推稳定/发布分支、不自动归档、不清配对/擦settings/改主机。
+
 # Xbox 布局标准 HID：v2.3.3 五档记忆/MEDIA慢呼吸候选（2026-10-22）
 
 - 用户已刷v2.3.2并反馈“有提升，但是提升不大”；坏C-to-C线已由用户确认。随后明确要求Z循环调速、重启保留和MEDIA键盘慢呼吸，选择五档0.6/0.9/1.2/1.5/1.8、首次1.2、物理左Ctrl半速。不把有限改善或本轮软件结果称实机手感彻底解决。
