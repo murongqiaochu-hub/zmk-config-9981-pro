@@ -149,6 +149,17 @@ def expected_nonkeymap(path):
     elif path == 'config/bbp9981.conf':
         data = replace_once(data, b'# Keep the stock keyboard/mouse HID_0; expose the gamepad on its own USB HID_1.\nCONFIG_BBP9981_GAMEPAD=y\nCONFIG_USB_HID_DEVICE_COUNT=2\nCONFIG_USB_HID_REPORTS=4\n',
                             b'# Daily keyboard/mouse only: preserve stock HID_0 and report IDs 1/2/3.\nCONFIG_USB_HID_DEVICE_COUNT=1\nCONFIG_USB_HID_REPORTS=3\n')
+        data = replace_once(data, b'CONFIG_BBP9981_MEDIA_BREATHE=y\n',
+                            b'CONFIG_BBP9981_MEDIA_BREATHE=y\n\n'
+                            b'# v2.3.5: keep BLE re-pairing alive on nRF52840.\n'
+                            b'# A late radio-event prepare must be skipped, not assert and halt the MCU\n'
+                            b'# (upstream ZMK issue #3331; CONFIG_BT_CTLR_ASSERT_OVERHEAD_START defaults y\n'
+                            b'# and is hidden unless ADVANCED_FEATURES is enabled).\n'
+                            b'CONFIG_BT_CTLR_ADVANCED_FEATURES=y\n'
+                            b'CONFIG_BT_CTLR_ASSERT_OVERHEAD_START=n\n'
+                            b'# Slice nRF52 flash page erase so NVS bond/profile writes cannot block the\n'
+                            b'# BLE radio long enough to trigger the late-prepare path.\n'
+                            b'CONFIG_SOC_FLASH_NRF_PARTIAL_ERASE=y\n')
     return data
 
 

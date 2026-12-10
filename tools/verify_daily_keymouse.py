@@ -12,6 +12,9 @@ EXPECTED_CONFIG_CHANGES={
  'CONFIG_DT_HAS_ZMK_BEHAVIOR_GAMEPAD_ENABLED':{'before':'y','after':None},
  'CONFIG_USB_HID_DEVICE_COUNT':{'before':'2','after':'1'},
  'CONFIG_USB_HID_REPORTS':{'before':'4','after':'3'},
+ 'CONFIG_BT_CTLR_ADVANCED_FEATURES':{'before':None,'after':'y'},
+ 'CONFIG_BT_CTLR_ASSERT_OVERHEAD_START':{'before':'y','after':'n'},
+ 'CONFIG_SOC_FLASH_NRF_PARTIAL_ERASE':{'before':None,'after':'y'},
 }
 def assigned(text):
  pairs=re.findall(r'^(CONFIG_\w+)=(.*)$',text,re.M)
@@ -119,6 +122,7 @@ def main():
  hardware=check_hardware(config,(z/'zephyr.dts').read_text())
  from elftools.elf.elffile import ELFFile
  with (z/'zmk.elf').open('rb') as stream:image=Image(ELFFile(stream))
- result=dict(version='v2.3.4-daily',functional_source='bba36b607e0f90401f1840b6a2f897d347f5df52',source_commit=a.commit,source_run=a.run_id,source_files_verified=source_count,device_tested=False,registered=check_elf(image),pnp=check_pnp(image,config,1),uf2=check_uf2_matches(image,(z/'zmk.uf2').read_bytes()),hardware=hardware,compile_units=check_commands(json.loads((a.build/'compile_commands.json').read_text()),a.stage),limitation='Software/ARM only. No physical BLE acceptance. GATT database hash changes after removal; no pairing/settings erase performed.')
+ functional_source=subprocess.check_output(['git','rev-parse','HEAD^'],cwd=ROOT,text=True).strip()
+ result=dict(version='v2.3.5-daily',functional_source=functional_source,source_commit=a.commit,source_run=a.run_id,source_files_verified=source_count,device_tested=False,registered=check_elf(image),pnp=check_pnp(image,config,1),uf2=check_uf2_matches(image,(z/'zmk.uf2').read_bytes()),hardware=hardware,compile_units=check_commands(json.loads((a.build/'compile_commands.json').read_text()),a.stage),limitation='Software/ARM only. No physical BLE acceptance. GATT database hash changes after removal; no pairing/settings erase performed.')
  a.out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()

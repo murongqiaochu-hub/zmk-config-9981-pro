@@ -177,6 +177,12 @@ def suppression_negatives(build, stubs):
     print('PASS DAILY live counterexamples: same actual-current oracles reject reintroduced MEDIA XY, RAW-drain and queued-DOWN suppression after successful C compilation', flush=True)
 
 
+def ble_overhead_guard(build):
+    import daily_ble_overhead_guard
+    daily_ble_overhead_guard.check()
+    compile_run('daily_ble_overhead_guard.c', build / 'ble-overhead-guard')
+
+
 def frozen_history():
     """Run EXACT full 11ee89e suite from independent index/HEAD/config/tests."""
     print('RUN FROZEN HISTORY ONLY: full 11ee89e host suite in private temporary repo; NOT current daily behavior', flush=True)
@@ -211,6 +217,7 @@ def main():
         stubs = make_stubs(build)
         ordinary_current(build, stubs)
         actual_preferences(build, stubs)
+        ble_overhead_guard(build)
         suppression_negatives(build, stubs)
     from daily_cmake import main as cmake_main
     cmake_ran = cmake_main()

@@ -1,11 +1,11 @@
-name: Build and verify daily keyboard mouse firmware
-on: [push, workflow_dispatch]
+name: Build and verify daily BLE reconnect firmware
+on: [workflow_dispatch]
 permissions:
   contents: read
 
 jobs:
   regression:
-    if: github.repository == 'murongqiaochu-hub/zmk-config-9981-pro' && github.ref == 'refs/heads/codex/keymouse-daily-20261102'
+    if: github.repository == 'murongqiaochu-hub/zmk-config-9981-pro' && github.ref == 'refs/heads/codex/keymouse-daily-ble-reconnect-20261210'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
