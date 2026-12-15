@@ -1,8 +1,8 @@
-# v2.3.7-daily 苹果滚轮按主机学习（2026-12-15）
+# v2.3.8-daily 苹果滚轮按主机学习（2026-12-15）
 
-- 用户反馈 v2.3.6 刷后无区别：link 参数自动判据未命中其 Mac/iPad，已废止。v2.3.7 改不按槽位的按主机学习：aA/UPPER 层快速双击 F/P20，按蓝牙身份地址指纹加入/移出 Apple 滚轮反转集合（NVS 持久，最多8台）；集合内主机触板滚轮+aA层肩键滚轮上下轴取反；左右轴/速度/灯光/键位/轻拍/设置不变；Android/Windows 不加入就不变；USB 不参与。
-- 功能源码 `7d3544c6900b0497fb668fe23335a9da7832dc46`，基线 v2.3.6 `8be676b`，分支 `codex/keymouse-scroll-apple-v2-20261215`。构建 `7c28e0ed9c7ba6324a81de5a63fe21fd2b8f0dc3` / [Run49461381122](<https://github.com/murongqiaochu-hub/zmk-config-9981-pro/actions/runs/49461381122>) regression+build成功；UF2 602624B / 1177块，SHA-256 `66e05716c9f91eb31bcfa9db6cfa26ce91852d8e128b484db9cdc26fe7f32445`；FLASH301088B/RAM84854B。精确回退 v2.3.6 (SHA `a3afc04f4096f6ba46d9be92b8ca31161a246f8646c54e3c782a1c9fbe79fc3b`)。
-- 说明书 v2.3.7.1 同批同步（第6/13/19/21/23/25章）；未刷写、未实机；不推稳定/发布分支、不自动归档、不清配对/擦 settings/改主机。
+- 用户反馈 v2.3.6 刷后无区别：link 参数自动判据未命中其 Mac/iPad，已废止。v2.3.8 改不按槽位的按主机学习：aA/UPPER 层单击 F/P20，按蓝牙身份地址指纹加入/移出 Apple 滚轮反转集合（NVS 持久，最多8台）；集合内主机触板滚轮+aA层肩键滚轮上下轴取反；左右轴/速度/灯光/键位/轻拍/设置不变；Android/Windows 不加入就不变；USB 不参与。
+- 功能源码 `28a4337d22695a05ff93dcececa7eaaff4fb43ac`，基线 v2.3.6 `8be676b`，分支 `codex/keymouse-scroll-apple-v2-20261215`。构建 `7c28e0ed9c7ba6324a81de5a63fe21fd2b8f0dc3` / [Run49461381122](<https://github.com/murongqiaochu-hub/zmk-config-9981-pro/actions/runs/49461381122>) regression+build成功；UF2 602624B / 1177块，SHA-256 `66e05716c9f91eb31bcfa9db6cfa26ce91852d8e128b484db9cdc26fe7f32445`；FLASH301088B/RAM84854B。精确回退 v2.3.6 (SHA `a3afc04f4096f6ba46d9be92b8ca31161a246f8646c54e3c782a1c9fbe79fc3b`)。
+- 说明书 v2.3.8.1 同批同步（第6/13/19/21/23/25章）；未刷写、未实机；不推稳定/发布分支、不自动归档、不清配对/擦 settings/改主机。
 
 # v2.3.6-daily 苹果平台滚轮上下反转（2026-12-15）
 
@@ -75,7 +75,7 @@
 - 主任务回传定向strict UBSan PASS：全部旧档位绝对选档/幂等/互切、两种listener顺序真实A320双档四向/aA临时覆盖且不触BT、真实preset API全向量/饱和；scope gate PASS（45旧配置/8集成+16新增）。完整host和ARM现已另行通过；这些结果仍不代替实机验收。
 - 用户于 **2026-10-21 14:33** 确认 v2.2.7 蓝牙按钮已恢复、触板三击已生效、手柄基本可用；要求方向改为固定档而非累加，并将MEDIA菜单移到R/U。该反馈只覆盖所述现象，不是USB/BT、全部App、多键及保护场景全面硬件验收；旧校验记录的 `device_tested=false` 保留原状。
 - 固定方向档只在 **aA松开且锁轮生效** 时选择：P3黑莓完整三击直接选 **左→上、右→下、上→右、下→左**；P5顶部返回完整三击直接选 **右→上、左→下、上→左、下→右**。同键重复幂等，无论原档位都直接选目标；换另一键直接选其目标，不继续转90°。默认锁轮0°、解锁/重锁回正；按住aA临时原方向与原生肩轮，松开恢复所选固定档，肩键半速/屏蔽自身Wheel不变。
-- 按住右aA时P3/P5立即 `BT_SEL 1/2`，已锁轮亦优先选槽；aA+F/P20双击鼠标翻转不改。三击按住≤180ms、释放至下次按下≤220ms，其他键取消未完成序列，其余点按吞掉；aA锁轮双击每拍<450ms、间隔≤350ms不变。
+- 按住右aA时P3/P5立即 `BT_SEL 1/2`，已锁轮亦优先选槽；aA+F/P20单击鼠标翻转不改。三击按住≤180ms、释放至下次按下≤220ms，其他键取消未完成序列，其余点按吞掉；aA锁轮双击每拍<450ms、间隔≤350ms不变。
 - 仅MEDIA：View从T/P11移到 **R/P10（action12）**，Menu从Y/P12移到 **U/P13（action13）**，原T/Y留空。其余保持v2.2.7：W↑D→Z↓A←，S/L=L3/R3，肩LT/RT、Call/End LB/RB，O/K/BSPC/$=Y/X/B/A，P4/Space=Guide，19绑定/2出口/21None，仅P40/P41退出。aA层owner仲裁、鼠标/手柄隔离、协议和安全限制均保留。
 - 用户已授权今后同范围固件修正直接完成必要的版本专属新候选分支推送、既有Actions ARM构建、下载及UF2校验，不再重复询问；仍须核验精确仓库，不推稳定/已发布分支，不发布、归档回推、刷写、清配对、擦设置或改主机。v2.2.4仍为最后已发布/归档版本。
 
@@ -85,7 +85,7 @@
 - 新UF2本地边界验证PASS：SHA-256 `140d608be34b35c237fcc11db8c8bd56c5b55c453c9cae921b2c753750887bc6`，613376 bytes、1198 blocks、family `0xada52840`、连续应用区 `[0x1000,0x4be00)`，无bootloader/NVS块。[候选UF2](</vol1/1000/agent/output/1021/133611_9981Pro修正版_v2.2.7/09_云端构建产物/bbp9981-zmk.uf2>)、[SHA256SUMS](</vol1/1000/agent/output/1021/133611_9981Pro修正版_v2.2.7/09_云端构建产物/SHA256SUMS>)、[validation.json](</vol1/1000/agent/output/1021/133611_9981Pro修正版_v2.2.7/09_云端构建产物/validation.json>)；`device_tested=false`。
 - 云端最终DTS的42个MEDIA位置及DEFAULT/SYM/UPPER右aA、P3/P5/F绑定已独立核对，见[逐位置核对JSON](</vol1/1000/agent/output/1021/133611_9981Pro修正版_v2.2.7/11_云端DTS键位核对.json>)；日志确认新AA owner实际编译，FLASH306592B/RAM88862B，仍非设备验收。
 - 最终MEDIA：W/P8↑、D/P19→、Z/P28↓、A/P17←；S/P18=L3、L/P25=R3；肩P0/P1=LT/RT，Call/End P2/P6=LB/RB。O/K/BSPC/$=Y/X/B/A，P4/Space=Guide，T/Y=View/Menu不变；E/X/F新空，19绑定/2出口/21None，仅P40/P41退出。
-- 恢复蓝牙槽：按住右aA时P3/P5立即选槽1/2，即使scroll latch已锁定；松aA且锁轮时P3/P5三击分别左→上/右→上，其他点按吞掉。鼠标翻转改到右aA按住+F/P20双击（180/220ms），再次切回；普通Y/DEFAULT肩键互换，其余与volatile限制不变。aA双击450/350ms、三击180/220ms保留。
+- 恢复蓝牙槽：按住右aA时P3/P5立即选槽1/2，即使scroll latch已锁定；松aA且锁轮时P3/P5三击分别左→上/右→上，其他点按吞掉。鼠标翻转改到右aA按住+F/P20单击（180/220ms），再次切回；普通Y/DEFAULT肩键互换，其余与volatile限制不变。aA双击450/350ms、三击180/220ms保留。
 - aA层由momentary/sticky/fixed owner仲裁；旧sticky的3秒超时/迟到UP不撤销fixed，SYM退层不解scroll latch。pinned sticky/mo/to三份Git blob身份、owner12case旧bug/新修复、真实A320/owner/gesture/rotation两种listener顺序联动（超3秒、切槽双松手顺序、解锁重锁回正）、gamepad专项与scope gate PASS（45旧配置/8集成+16新增）；完整回归现已通过，但这些模型/构建结果仍不替代硬件验收。
 - 用户此前确认刷入 **v2.2.6**、未在Studio保存，反馈映射、手势与第三蓝牙槽入口异常。该旧版实际默认图不是v2.2.7图；v2.2.7的14:33有限正面反馈见本页开头，不追改v2.2.6/v2.2.7旧校验记录，也不将host/ARM PASS改写为全面硬件通过。
 
