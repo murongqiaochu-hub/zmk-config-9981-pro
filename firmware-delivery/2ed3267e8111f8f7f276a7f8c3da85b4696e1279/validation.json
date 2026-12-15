@@ -1,0 +1,186 @@
+{
+  "version": "v2.3.7-daily",
+  "functional_source": "2ed3267e8111f8f7f276a7f8c3da85b4696e1279",
+  "source_commit": "2ed3267e8111f8f7f276a7f8c3da85b4696e1279",
+  "source_run": 49458456123,
+  "source_files_verified": 73,
+  "device_tested": false,
+  "registered": {
+    "services": [
+      {
+        "address": "0x3e5ac",
+        "uuid16": 6145,
+        "attributes": 8,
+        "first_handle": 1,
+        "last_handle": 8
+      },
+      {
+        "address": "0x3e5b4",
+        "uuid16": 6144,
+        "attributes": 7,
+        "first_handle": 9,
+        "last_handle": 15
+      },
+      {
+        "address": "0x3e5bc",
+        "uuid16": 6159,
+        "attributes": 5,
+        "first_handle": 16,
+        "last_handle": 20
+      },
+      {
+        "address": "0x3e5c4",
+        "uuid16": 6154,
+        "attributes": 7,
+        "first_handle": 21,
+        "last_handle": 27
+      },
+      {
+        "address": "0x3e5cc",
+        "uuid16": 6162,
+        "attributes": 22,
+        "first_handle": 28,
+        "last_handle": 49
+      },
+      {
+        "address": "0x3e5d4",
+        "uuid16": null,
+        "attributes": 4,
+        "first_handle": 50,
+        "last_handle": 53
+      }
+    ],
+    "hids_count": 1,
+    "stock_map_bytes": 196,
+    "stock_map_sha256": "5c7e4106019e5baf9027c8a24e334c58f5e09c65cd3ff46b338c551c61da4ee3",
+    "stock_handles": [
+      28,
+      49
+    ],
+    "studio_handles": [
+      50,
+      53
+    ],
+    "gamepad_symbols": 0,
+    "device_tested": false
+  },
+  "pnp": {
+    "vendor_source": 1,
+    "vendor_id": "0x1d50",
+    "product_id": "0x615e",
+    "version": 1,
+    "raw_hex": "01501d5e610100",
+    "source_changed": false,
+    "live_device_verified": false
+  },
+  "uf2": {
+    "bytes": 602624,
+    "blocks": 1177,
+    "family": "0xada52840",
+    "address_start": "0x1000",
+    "address_end_exclusive": "0x4a900",
+    "sha256": "aaeb33befca53e04ed923af43c2355f52be725003a49f06c469cfe4b03d9906f",
+    "elf_flash_bytes_matched": 301075,
+    "comparison_basis": "allocated file-backed sections at flash LMA; only NOBITS/alignment/tail padding may be 00/ff"
+  },
+  "hardware": {
+    "baseline_run": 39743108339,
+    "baseline_commit": "e2c4966136b5e6af5db795c6c46048672758ba30",
+    "assigned_values": 1170,
+    "config_changes": {
+      "CONFIG_BBP9981_GAMEPAD": {
+        "before": "y",
+        "after": null
+      },
+      "CONFIG_BT_CTLR_ADVANCED_FEATURES": {
+        "before": null,
+        "after": "y"
+      },
+      "CONFIG_BT_CTLR_ASSERT_OVERHEAD_START": {
+        "before": "y",
+        "after": null
+      },
+      "CONFIG_DT_HAS_ZMK_BEHAVIOR_GAMEPAD_ENABLED": {
+        "before": "y",
+        "after": null
+      },
+      "CONFIG_SOC_FLASH_NRF_PARTIAL_ERASE": {
+        "before": null,
+        "after": "y"
+      },
+      "CONFIG_SOC_FLASH_NRF_PARTIAL_ERASE_MS": {
+        "before": null,
+        "after": "3"
+      },
+      "CONFIG_SOC_FLASH_NRF_TIMEOUT_MULTIPLIER": {
+        "before": "10",
+        "after": "15"
+      },
+      "CONFIG_USB_HID_DEVICE_COUNT": {
+        "before": "2",
+        "after": "1"
+      },
+      "CONFIG_USB_HID_REPORTS": {
+        "before": "4",
+        "after": "3"
+      }
+    },
+    "other_dts_identical": true,
+    "media_bindings": [
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&to 0x0",
+      "&none",
+      "&none",
+      "&none",
+      "&none",
+      "&to 0x0",
+      "&to 0x0"
+    ],
+    "other_126_bindings_unchanged": true
+  },
+  "compile_units": {
+    "hid.c": "/__w/_temp/daily-stage-49458456123/zmk/app/src/hid.c",
+    "hog.c": "/__w/_temp/daily-stage-49458456123/zmk/app/src/hog.c",
+    "usb.c": "/__w/_temp/daily-stage-49458456123/zmk/app/src/usb.c",
+    "usb_hid.c": "/__w/_temp/daily-stage-49458456123/zmk/app/src/usb_hid.c",
+    "a320_0x57.c": "/__w/_temp/daily-stage-49458456123/config/boards/arm/bbp9981/custom_driver/a320_0x57.c",
+    "trackpad_microtap_runtime.c": "/__w/_temp/daily-stage-49458456123/config/boards/arm/bbp9981/custom_driver/trackpad_microtap_runtime.c",
+    "trackpad_tap_output.c": "/__w/_temp/daily-stage-49458456123/config/boards/arm/bbp9981/custom_driver/trackpad_tap_output.c"
+  },
+  "limitation": "Software/ARM only. No physical BLE acceptance. GATT database hash changes after removal; no pairing/settings erase performed.",
+  "build_commit": "6cf2bcc0787bad701a69a6d6226f0a73e0d98423"
+}

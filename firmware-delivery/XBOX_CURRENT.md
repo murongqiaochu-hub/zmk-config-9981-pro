@@ -1,3 +1,9 @@
+# v2.3.7-daily 苹果滚轮按主机学习（2026-12-15）
+
+- 用户反馈 v2.3.6 刷后无区别：link 参数自动判据未命中其 Mac/iPad，已废止。v2.3.7 改不按槽位的按主机学习：aA/UPPER 层快速双击 F/P20，按蓝牙身份地址指纹加入/移出 Apple 滚轮反转集合（NVS 持久，最多8台）；集合内主机触板滚轮+aA层肩键滚轮上下轴取反；左右轴/速度/灯光/键位/轻拍/设置不变；Android/Windows 不加入就不变；USB 不参与。
+- 功能源码 `2ed3267e8111f8f7f276a7f8c3da85b4696e1279`，基线 v2.3.6 `8be676b`，分支 `codex/keymouse-scroll-apple-v2-20261215`。构建 `6cf2bcc0787bad701a69a6d6226f0a73e0d98423` / [Run49458456123](<https://github.com/murongqiaochu-hub/zmk-config-9981-pro/actions/runs/49458456123>) regression+build成功；UF2 602624B / 1177块，SHA-256 `aaeb33befca53e04ed923af43c2355f52be725003a49f06c469cfe4b03d9906f`；FLASH301088B/RAM84854B。精确回退 v2.3.6 (SHA `a3afc04f4096f6ba46d9be92b8ca31161a246f8646c54e3c782a1c9fbe79fc3b`)。
+- 说明书 v2.3.7.1 同批同步（第6/13/19/21/23/25章）；未刷写、未实机；不推稳定/发布分支、不自动归档、不清配对/擦 settings/改主机。
+
 # v2.3.6-daily 苹果平台滚轮上下反转（2026-12-15）
 
 - 用户反馈 Mac/iPad 滚轮上下相反，要求针对苹果平台反转、Android/Windows 不变且不绑定槽位。功能源码`f37e8a0b8cfb37c784b697a27bc4b4e6cbdba0dc`，基线 v2.3.5-daily `01ac6ea`，分支`codex/keymouse-scroll-apple-20261215`。

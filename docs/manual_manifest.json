@@ -1,14 +1,14 @@
 {
   "manual_version": "2.3.7.1",
   "manual_date": "2026-12-15",
-  "updated": "2026-12-15T11:49:41+08:00",
+  "updated": "2026-12-15T11:57:44+08:00",
   "source_commit": "2ed3267e8111f8f7f276a7f8c3da85b4696e1279",
-  "reference_delivery_commit": null,
-  "source_run": null,
+  "reference_delivery_commit": "6cf2bcc0787bad701a69a6d6226f0a73e0d98423",
+  "source_run": 49458456123,
   "device_tested": false,
   "review_note": "v2.3.7-daily废止v2.3.6 link参数猜判据，改按主机身份地址指纹学习（aA/UPPER双击F/P20加入/移出，NVS持久最多8台）；集合内触板滚轮+aA层肩键滚轮上下轴取反；不按槽位，Android/Windows不加不变；新增更新daily_scroll_apple_guard。",
   "manual": "docs/9981Pro_使用说明书.md",
-  "manual_sha256": "f1756b52e8489c8648b2c3696de0afba2a27f2588113bec17d46e24468a7ca1e",
+  "manual_sha256": "66d4613a4b9500e01dfb415ac48588361d10305cac93aed37a8fae9474ca5c09",
   "source_sha256": {
     "config/bbp9981.conf": "1c60b44bb5551fd01708a6d3970fd6b3bb5c88c339809ff64b8966f6e3a93ffc",
     "config/bbp9981.keymap": "e6623d496f2975e5669dd66cd2a029f4d75caafd0e8fc5f92b2432f240ab5f10",
