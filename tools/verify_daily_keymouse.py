@@ -42,7 +42,11 @@ def check_hardware(config,dts):
  replacement='\t\tmedia_layer {\n\t\t\tbindings = < '+' '.join(media)+' >;\n\t\t};'
  expected,n=re.subn(r'(?m)^\t\tmedia_layer \{\n.*?^\t\t\};',lambda _:replacement,expected,flags=re.S)
  require(n==1,'fixture must contain exactly one MEDIA layer')
- require(normal_dts(dts)==expected,'DTS differs outside removed gamepad node and restored MEDIA')
+ upper_old='&kp 0x7004f &none &kp 0x70031'
+ upper_new='&kp 0x7004f &aa_scroll_gesture_key &kp 0x70031'
+ require(expected.count(upper_old)==1,'fixture upper P20 slot missing')
+ expected=expected.replace(upper_old,upper_new,1)
+ require(normal_dts(dts)==expected,'DTS differs outside removed gamepad node, restored MEDIA and v2.3.7 upper P20')
  return dict(baseline_run=39743108339,baseline_commit='e2c4966136b5e6af5db795c6c46048672758ba30',assigned_values=len(after),config_changes=changes,other_dts_identical=True,media_bindings=media,other_126_bindings_unchanged=True)
 def check_elf(image):
  lo=image.address('_bt_gatt_service_static_list_start');hi=image.address('_bt_gatt_service_static_list_end')
