@@ -1,7 +1,7 @@
 # v2.3.8-daily 苹果滚轮按主机学习（2026-12-15）
 
 - 用户反馈 v2.3.6 刷后无区别：link 参数自动判据未命中其 Mac/iPad，已废止。v2.3.8 改不按槽位的按主机学习：aA/UPPER 层单击 F/P20，按蓝牙身份地址指纹加入/移出 Apple 滚轮反转集合（NVS 持久，最多8台）；集合内主机触板滚轮+aA层肩键滚轮上下轴取反；左右轴/速度/灯光/键位/轻拍/设置不变；Android/Windows 不加入就不变；USB 不参与。
-- 功能源码 `28a4337d22695a05ff93dcececa7eaaff4fb43ac`，基线 v2.3.6 `8be676b`，分支 `codex/keymouse-scroll-apple-v2-20261215`。构建 `7c28e0ed9c7ba6324a81de5a63fe21fd2b8f0dc3` / [Run49461381122](<https://github.com/murongqiaochu-hub/zmk-config-9981-pro/actions/runs/49461381122>) regression+build成功；UF2 602624B / 1177块，SHA-256 `66e05716c9f91eb31bcfa9db6cfa26ce91852d8e128b484db9cdc26fe7f32445`；FLASH301088B/RAM84854B。精确回退 v2.3.6 (SHA `a3afc04f4096f6ba46d9be92b8ca31161a246f8646c54e3c782a1c9fbe79fc3b`)。
+- 功能源码 `28a4337d22695a05ff93dcececa7eaaff4fb43ac`，基线 v2.3.6 `8be676b`，分支 `codex/keymouse-scroll-apple-v3-20261215`。构建 `1d91bbe668a777a745e5038dbd0035629f7ede9a` / [Run49464524633](<https://github.com/murongqiaochu-hub/zmk-config-9981-pro/actions/runs/49464524633>) regression+build成功；UF2 602624B / 1177块，SHA-256 `5b0f2dae2e4522b4e60e4cb8f35434165dac82901cde60b165343d697ccc173a`；FLASH301072B/RAM84854B。精确回退 v2.3.6 (SHA `a3afc04f4096f6ba46d9be92b8ca31161a246f8646c54e3c782a1c9fbe79fc3b`)。
 - 说明书 v2.3.8.1 同批同步（第6/13/19/21/23/25章）；未刷写、未实机；不推稳定/发布分支、不自动归档、不清配对/擦 settings/改主机。
 
 # v2.3.6-daily 苹果平台滚轮上下反转（2026-12-15）

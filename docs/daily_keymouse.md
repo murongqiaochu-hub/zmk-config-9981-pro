@@ -9,7 +9,7 @@
 - 用户反馈 v2.3.6 刷后无区别：link 参数自动判据未命中其 Mac/iPad，已废止，不继续猜参数。
 - v2.3.8 改为不按槽位的按主机学习：aA/UPPER 层单击 F/P20，把当前主机的蓝牙身份地址指纹加入/移出 Apple 滚轮反转集合（NVS 持久，最多8台）；集合内主机触板滚轮与 aA 层肩键滚轮上下轴取反；左右轴/速度/灯光/键位/轻拍/设置不变；Android/Windows 不加入就不变；USB 不参与。
 - 功能源码 `28a4337d22695a05ff93dcececa7eaaff4fb43ac`；基线 v2.3.6 `8be676b`。上一版 v2.3.6 的精确回退 SHA-256 `a3afc04f4096f6ba46d9be92b8ca31161a246f8646c54e3c782a1c9fbe79fc3b`。以下第1节起为 v2.3.5 记录，保留历史。
-- 构建 `7c28e0ed9c7ba6324a81de5a63fe21fd2b8f0dc3` / [Run 49461381122](<https://github.com/murongqiaochu-hub/zmk-config-9981-pro/actions/runs/49461381122>)；UF2 602624B / 1177块，SHA-256 `66e05716c9f91eb31bcfa9db6cfa26ce91852d8e128b484db9cdc26fe7f32445`；FLASH 301088B / RAM 84854B。
+- 构建 `1d91bbe668a777a745e5038dbd0035629f7ede9a` / [Run 49464524633](<https://github.com/murongqiaochu-hub/zmk-config-9981-pro/actions/runs/49464524633>)；UF2 602624B / 1177块，SHA-256 `5b0f2dae2e4522b4e60e4cb8f35434165dac82901cde60b165343d697ccc173a`；FLASH 301072B / RAM 84854B。
 
 ## 0. v2.3.6 本轮（苹果平台滚轮上下反转）
 

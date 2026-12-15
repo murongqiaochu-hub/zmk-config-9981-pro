@@ -1,10 +1,10 @@
 {
   "manual_version": "2.3.8.1",
   "manual_date": "2026-12-15",
-  "updated": "2026-12-15T12:37:10+08:00",
+  "updated": "2026-12-15T12:43:32+08:00",
   "source_commit": "28a4337d22695a05ff93dcececa7eaaff4fb43ac",
-  "reference_delivery_commit": null,
-  "source_run": null,
+  "reference_delivery_commit": "1d91bbe668a777a745e5038dbd0035629f7ede9a",
+  "source_run": 49464524633,
   "device_tested": false,
   "review_note": "v2.3.8：v2.3.7双击方式实测无效，改 aA/UPPER 层单击 F/P20 直接切换按主机身份地址指纹的 Apple 滚轮反转；其余不变。",
   "manual": "docs/9981Pro_使用说明书.md",
