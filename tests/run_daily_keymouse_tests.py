@@ -90,6 +90,8 @@ def ordinary_current(build, stubs):
         flags = ['-DTEST_TWO_LEDS=1'] if name in ('keyboard_led', 'keyboard_light_memory', 'keyboard_low_pwm') else []
         include = ROOT / 'tests' / SPECIAL[name] if name in SPECIAL else stubs
         extras = [DRIVER + 'trackpad_tap_pipeline.c'] if name == 'tap_pipeline' else []
+        if name == 'aa_scroll_gesture_key':
+            extras = list(extras) + ['tests/daily_scroll_apple_gesture_stub.c']
         compile_run('test_' + name + '.c', build / name, [include], flags, extras)
     compile_run('test_trackpad_low_pwm.c', build / 'trackpad-two', [stubs], ['-DTEST_TWO_LEDS=1'])
     compile_run('test_tap_output.c', build / 'tap-no-usb-hook', [ROOT / 'tests/tap_output_mocks'], ['-DTP_TEST_NO_USB_HOOK=1'])
