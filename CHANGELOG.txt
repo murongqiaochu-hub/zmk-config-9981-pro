@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## v2.3.6-daily 苹果平台滚轮上下反转版（待实机） / 手册 v2.3.6.1 — 2026-12-15
+
+- 用户 2026-12-15 反馈 Mac 和 iPad 的滚轮上下是反的，要求针对苹果平台反转、安卓和 Windows 不变，且不绑定蓝牙槽位。
+- 功能源码 `f37e8a0b8cfb37c784b697a27bc4b4e6cbdba0dc`，基线 v2.3.5-daily `01ac6ea`（功能源 `b173626d0812e62293c4c86fdb8670290e6f2d92`）。
+- 只改 4 个滚动相关源文件：`trackpad_scroll_lock.h` 新增当前 BLE 连接链路参数判据 `latency≤4 && 0<timeout≤120`（公开 ZMK OS-detection 抓包样本 macOS 0/72、iPhone 4/100；Windows 0/200、Android/Linux 30/400 不匹配）；`a320_0x57.c` 对触板滚轮最终 `wheel_y` 取反；`behavior_aa_scroll_shoulder.c` 对 aA 层肩键原生滚轮上/下互换。不按槽位；左右轴、速度、半速余量、锁轮方向档、灯光、键位、轻拍、设置均不变；只对 BLE 有效，USB 不反转。
+- 新增 `tests/daily_scroll_apple_guard.py/.c` 主机合同测试并纳入 `run_daily_keymouse_tests.py`；同步说明书 v2.3.6.1、README、AGENTS 与 manifest。
+- 精确回退为 v2.3.5-daily（600576B / 1173块，SHA-256 `81537e7187f5b173512a40e8c1730596bd058f18769edef88e28bf6004819996`）；未刷写、未实机。
+
 ## v2.3.5-daily BLE 重连修复版（待实机） / 手册 v2.3.5.1 — 2026-12-10
 
 - 用户 2026-12-10 报告 Mac 蓝牙可见 bbp9981 但点连接一直转圈；此前清过四个槽并在 Mac 取消配对；一次重启恢复、之后再重启再断。v2.3.4-daily 曾于 2026-11-02 获用户报告蓝牙键鼠实测成功并作为默认日用版（仅用户报告）。

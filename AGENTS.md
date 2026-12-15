@@ -1,5 +1,11 @@
 # 9981 Pro 固件：开发与说明书维护规则
 
+## 当前合同：v2.3.6-daily 苹果平台滚轮上下反转（2026-12-15）
+
+- 用户2026-12-15反馈 Mac/iPad 滚轮上下反、要求针对苹果平台反转，Android/Windows 不变，且明确“不绑定槽位”。功能源码`f37e8a0b8cfb37c784b697a27bc4b4e6cbdba0dc`，基线 v2.3.5-daily `01ac6ea`。
+- 仅改滚动相关源：`trackpad_scroll_lock.h` 当前 BLE 连接参数 `latency<=4 && 0<timeout<=120` 判 Apple 类（公开抓包样本 macOS 0/72、iPhone 4/100；Windows 0/200、Android/Linux 30/400 不匹配）；`a320_0x57.c` 触板轮最终 y 反号；`behavior_aa_scroll_shoulder.c` aA 层肩键原生轮上下互换。不按槽位；左右轴/速度/灯光/键位/轻拍/设置不变；只对 BLE 有效，USB 不反转；是经验式不是 OS 身份识别，未实机。
+- 新增 `tests/daily_scroll_apple_guard.py/.c` 并纳入 `run_daily_keymouse_tests.py`；同批同步说明书 v2.3.6.1、README、CHANGELOG、manifest；精确回退 v2.3.5-daily（SHA `81537e7187f5b173512a40e8c1730596bd058f18769edef88e28bf6004819996`）。沿用既有直接构建授权，仅版本专属候选分支/既有Actions；不刷写、不清配对/擦settings/改主机。
+
 ## 当前合同：v2.3.5-daily BLE 重连修复（2026-12-10）
 
 - 用户2026-12-10报告Mac蓝牙可见`bbp9981`但点连接一直转圈；此前清过四个槽并在Mac取消配对，一次重启恢复后再重启又断。v2.3.4-daily曾于2026-11-02获用户报告蓝牙键鼠实测成功并作为默认日用版（仅用户报告，不扩成平台逐项验收）。

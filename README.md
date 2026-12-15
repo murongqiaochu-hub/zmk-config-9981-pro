@@ -4,7 +4,7 @@ ZMK firmware configuration for the 9981 Pro / P9981 keyboard with optical trackp
 
 ## 当前：纯键鼠日用 · BLE 重连修复
 
-**2026-12-10 · v2.3.5-daily BLE 重连修复版（待实机）· 手册 v2.3.5.1。** 在 v2.3.4-daily 日用收口基础上，功能源码 `b173626d0812e62293c4c86fdb8670290e6f2d92` 只做最小 BLE 控制器修复：`CONFIG_BT_CTLR_ADVANCED_FEATURES=y`、`CONFIG_BT_CTLR_ASSERT_OVERHEAD_START=n`、`CONFIG_SOC_FLASH_NRF_PARTIAL_ERASE=y`。目的是避免清槽/重配对时 NVS 写入触发 nRF52840 `lll_peripheral.c` 延迟准备断言而整机停机；键位、灯光、指针、轻拍、MEDIA 与设置格式均不变。用户 2026-11-02 曾报告 v2.3.4-daily 蓝牙键鼠实测成功并作为默认日用版（仅用户报告）；本版尚未实机，不称稳定。
+**2026-12-15 · v2.3.6-daily 苹果平台滚轮上下反转版（待实机）· 手册 v2.3.6.1。** 在 v2.3.5 基础上只改滚轮方向：当前 BLE 连接链路参数为 Apple 类（latency≤4 且 0<timeout≤120）时，触板滚轮与 aA 层肩键滚轮上下轴取反；不按槽位；左右轴、速度、灯光、键位、轻拍、设置不变。功能源码 `f37e8a0b8cfb37c784b697a27bc4b4e6cbdba0dc`；判据来自公开抓包样本，是经验式不是 OS 身份识别，未实机。
 
 - **MEDIA：39个 `&none`＋3个 `&to DEFAULT`。** $/P35、SYM/P40、右下aA/P41回普通层；其余无绑定输出，不透明回落。真源 `72c0cee8cb0dbd9e14e692a96d9ef3726bcc73e8` 的两份原键图和历史手册已交叉核实；完整42位置与来源见[日用说明](<docs/daily_keymouse.md>)。None不等于关闭传感器或P37/P41等物理监听。
 - **其余三层126绑定保留。** Z五档记忆、相对指针滤波/削峰/BLE≤10ms积压合并、固定方向锁轮、aA仲裁、鼠标翻转、轻拍原参数、v2.3.1 USB轻拍快照修复不回退。
