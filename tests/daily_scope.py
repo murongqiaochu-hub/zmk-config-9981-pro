@@ -43,7 +43,7 @@ V237_SHA = {
     'config/boards/arm/bbp9981/custom_driver/behavior_aa_scroll_shoulder.c': '125d0f30725f6b40307c0b6467f80db5567fd0d6cf0903f66f4a5cbf7dadacdd',
     'config/boards/arm/bbp9981/custom_driver/trackpad_scroll_lock.h': '2f1c98dae6546f058a52a8f64216311132b5a8102739d1e333b9c2a22f5b4626',
     'config/boards/arm/bbp9981/custom_driver/trackpad_mode.c': '60e9929642caa899dfd47f2217264e35cc7d48aea1336e708e91f0efefaeaae5',
-    'config/boards/arm/bbp9981/custom_driver/behavior_aa_scroll_gesture_key.c': '8e99d1da6a2b56b12ddf70297c83f371103233437e1633c4bed95baa88e5336a',
+    'config/boards/arm/bbp9981/custom_driver/behavior_aa_scroll_gesture_key.c': '95395237035ff2d433fbcec4fcb9cb116402cb8900e2f4697ce23aa4d7f67dcd',
 }
 
 

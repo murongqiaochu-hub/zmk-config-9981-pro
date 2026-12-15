@@ -28,7 +28,7 @@ def check():
     assert 'zmk_ble_active_profile_index' in mode, 'only used to obtain the active address, never stored'
     assert 'scroll_apple_hosts' in mode and 'settings_save_one' in mode
     gesture = GESTURE.read_text(encoding='utf-8')
-    assert 'GESTURE_APPLE_TOGGLE' in gesture and 'tp_scroll_apple_toggle_active_host' in gesture
+    assert 'GESTURE_APPLE_TOGGLE' not in gesture and 'tp_scroll_apple_toggle_active_host' in gesture and 'event.position == TP_SCROLL_APPLE_TOGGLE_POSITION' in gesture
     a320 = A320.read_text(encoding='utf-8')
     assert 'scroll_apple_invert' in a320
     assert 'wheel_y = tp_scroll_negate_saturated(wheel_y)' in a320
@@ -40,7 +40,7 @@ def check():
         block = _re.search(r'upper_layer\s*\{.*?bindings\s*=\s*<(.*?)>;', text, _re.S).group(1)
         items = [' '.join(x.split()) for x in _re.findall(r'&[^&]+', block)]
         assert len(items) == 42 and items[20] == '&aa_scroll_gesture_key', (kp, items[20])
-    print('PASS daily scroll apple static guard: v2.3.7 learned per-identity toggle, no link-param guess, both scroll sources wired, UPPER P20 bound')
+    print('PASS daily scroll apple static guard: v2.3.8 direct single-press per-identity toggle, no link-param guess, both scroll sources wired, UPPER P20 bound')
 
 
 if __name__ == '__main__':

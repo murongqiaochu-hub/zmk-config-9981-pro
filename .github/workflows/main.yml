@@ -5,7 +5,7 @@ permissions:
 
 jobs:
   regression:
-    if: github.repository == 'murongqiaochu-hub/zmk-config-9981-pro' && github.ref == 'refs/heads/codex/keymouse-scroll-apple-v2-20261215'
+    if: github.repository == 'murongqiaochu-hub/zmk-config-9981-pro' && github.ref == 'refs/heads/codex/keymouse-scroll-apple-v3-20261215'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

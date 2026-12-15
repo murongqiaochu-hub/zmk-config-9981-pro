@@ -23,7 +23,6 @@ enum gesture_mode {
     GESTURE_LEFT_TO_UP,
     GESTURE_RIGHT_TO_UP,
     GESTURE_MOUSE_TOGGLE,
-    GESTURE_APPLE_TOGGLE,
     GESTURE_SWALLOW,
 };
 
@@ -77,7 +76,6 @@ static enum gesture_mode current_mode(uint32_t position) {
     if (position == TP_MOUSE_TOGGLE_POSITION) {
         return tp_scroll_aa_is_pressed() ? GESTURE_MOUSE_TOGGLE : GESTURE_SWALLOW;
     }
-    if (position == TP_SCROLL_APPLE_TOGGLE_POSITION) { return GESTURE_APPLE_TOGGLE; }
     /* An explicit aA+BT chord always keeps the original immediate slot action,
      * including during a latched session's temporary aA override.
      */
@@ -100,9 +98,6 @@ static void apply_gesture(void) {
     case GESTURE_MOUSE_TOGGLE:
         (void)tp_mouse_orientation_toggle();
         LOG_INF("Inverted mouse mode toggled");
-        break;
-    case GESTURE_APPLE_TOGGLE:
-        (void)tp_scroll_apple_toggle_active_host();
         break;
     case GESTURE_NONE:
     case GESTURE_SWALLOW:
@@ -166,8 +161,7 @@ static void update_gesture(uint32_t position, bool pressed, int64_t timestamp,
 
     ++gesture.tap_count;
     gesture.release_at = timestamp;
-    const bool double_tap = gesture.mode == GESTURE_MOUSE_TOGGLE ||
-                            gesture.mode == GESTURE_APPLE_TOGGLE;
+    const bool double_tap = gesture.mode == GESTURE_MOUSE_TOGGLE;
     if ((double_tap && gesture.tap_count == 2U) ||
         (!double_tap && gesture.tap_count == 3U)) {
         apply_gesture();
@@ -197,6 +191,13 @@ static int pressed(struct zmk_behavior_binding *binding,
     const struct zmk_behavior_binding *child = slot_binding(event.position);
     if (bit == 0U) {
         LOG_ERR("Unexpected UPPER gesture key at position %u", event.position);
+        return ZMK_BEHAVIOR_OPAQUE;
+    }
+
+    if (event.position == TP_SCROLL_APPLE_TOGGLE_POSITION) {
+        /* v2.3.8: dedicated direct action on press, never the tap-dance state
+         * machine (v2.3.7 double-tap path was too fragile in practice). */
+        (void)tp_scroll_apple_toggle_active_host();
         return ZMK_BEHAVIOR_OPAQUE;
     }
 
