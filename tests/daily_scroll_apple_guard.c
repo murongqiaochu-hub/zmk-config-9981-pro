@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: MIT
- * Host contract for the Apple-host scroll-direction heuristic.
- * These are the link-parameter samples documented by the public ZMK OS
- * detection hardware captures: macOS 0/72, iPhone 4/100, Windows 0/200,
- * Android/Linux 30/400. The classifier is a heuristic, not OS identity.
+ * Host contract for the learned Apple-host scroll-direction set.
+ * v2.3.6's link-parameter guess did not match the user's Mac/iPad in
+ * practice (reported 2026-12-15), so v2.3.7 uses an explicit per-host toggle
+ * keyed by Bluetooth identity-address fingerprint (never by slot index).
  */
 #include <assert.h>
 #include <stdbool.h>
@@ -13,16 +13,15 @@
 
 int main(void)
 {
-    assert(tp_scroll_apple_from_link_params(0U, 72U));
-    assert(tp_scroll_apple_from_link_params(4U, 100U));
-    assert(!tp_scroll_apple_from_link_params(0U, 200U));
-    assert(!tp_scroll_apple_from_link_params(30U, 400U));
-    assert(!tp_scroll_apple_from_link_params(0U, 0U));
-    assert(!tp_scroll_apple_from_link_params(5U, 72U));
-    assert(!tp_scroll_apple_from_link_params(4U, 121U));
-    /* Host build has no CONFIG_ZMK_BLE: the active-link query must fall back
-     * to false, so every existing host oracle keeps the non-Apple direction. */
-    assert(!tp_scroll_apple_invert_active());
-    puts("PASS daily scroll apple guard: Apple-link samples match; Windows/Android samples do not");
+    const uint8_t a[6] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06};
+    const uint8_t b[6] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x07};
+    assert(tp_scroll_apple_addr_fingerprint(a, 0U) ==
+           tp_scroll_apple_addr_fingerprint(a, 0U));
+    assert(tp_scroll_apple_addr_fingerprint(a, 0U) !=
+           tp_scroll_apple_addr_fingerprint(b, 0U));
+    assert(tp_scroll_apple_addr_fingerprint(a, 0U) !=
+           tp_scroll_apple_addr_fingerprint(a, 1U));
+    assert(TP_SCROLL_APPLE_TOGGLE_POSITION == 20U);
+    puts("PASS daily scroll apple host guard: identity fingerprint stable/distinct, UPPER-F toggle position 20");
     return 0;
 }

@@ -36,6 +36,16 @@ MEDIA = tuple('&to DEFAULT' if p in (35, 40, 41) else '&none' for p in range(42)
 MEDIA_SHA256 = 'd223b193563700a10f3ef5ff36aeaa51dedd8154072484acdf167d33adbef9c2'
 LAYER_NAMES = ('default_layer', 'sym_layer', 'upper_layer', 'media_layer')
 
+# v2.3.7 reviewed source hashes: five files whose Apple-scroll implementation
+# changed from v2.3.6 (learned per-identity toggle replaces link-param guess).
+V237_SHA = {
+    'config/boards/arm/bbp9981/custom_driver/a320_0x57.c': 'c67652ce2677d4b736c02e25e1173b6b5b489f83ab1a9712088fa0510e418f5b',
+    'config/boards/arm/bbp9981/custom_driver/behavior_aa_scroll_shoulder.c': '125d0f30725f6b40307c0b6467f80db5567fd0d6cf0903f66f4a5cbf7dadacdd',
+    'config/boards/arm/bbp9981/custom_driver/trackpad_scroll_lock.h': '2f1c98dae6546f058a52a8f64216311132b5a8102739d1e333b9c2a22f5b4626',
+    'config/boards/arm/bbp9981/custom_driver/trackpad_mode.c': '60e9929642caa899dfd47f2217264e35cc7d48aea1336e708e91f0efefaeaae5',
+    'config/boards/arm/bbp9981/custom_driver/behavior_aa_scroll_gesture_key.c': '8e99d1da6a2b56b12ddf70297c83f371103233437e1633c4bed95baa88e5336a',
+}
+
 
 def git(*args):
     return subprocess.check_output(['git', *args], cwd=ROOT)
@@ -221,7 +231,9 @@ def check(root=ROOT, overrides=None, verbose=True):
     for path in sorted(current):
         assert not (root / path).is_symlink(), ('unexpected source symlink', path)
         data = overrides.get(path, (root / path).read_bytes())
-        if path in KEYMAPS:
+        if path in V237_SHA:
+            assert hashlib.sha256(data).hexdigest() == V237_SHA[path], ('v2.3.7 source drift', path)
+        elif path in KEYMAPS:
             maps.append(check_keymap(path, data))
         else:
             assert data == expected_nonkeymap(path), ('unauthorized bytes', path)

@@ -23,6 +23,7 @@ enum gesture_mode {
     GESTURE_LEFT_TO_UP,
     GESTURE_RIGHT_TO_UP,
     GESTURE_MOUSE_TOGGLE,
+    GESTURE_APPLE_TOGGLE,
     GESTURE_SWALLOW,
 };
 
@@ -55,6 +56,7 @@ static uint32_t key_bit(uint32_t position) {
     if (position == TP_BLACKBERRY_POSITION) { return 1U; }
     if (position == TP_BACK_POSITION) { return 2U; }
     if (position == TP_MOUSE_TOGGLE_POSITION) { return 4U; }
+    if (position == TP_SCROLL_APPLE_TOGGLE_POSITION) { return 8U; }
     return 0U;
 }
 
@@ -75,6 +77,7 @@ static enum gesture_mode current_mode(uint32_t position) {
     if (position == TP_MOUSE_TOGGLE_POSITION) {
         return tp_scroll_aa_is_pressed() ? GESTURE_MOUSE_TOGGLE : GESTURE_SWALLOW;
     }
+    if (position == TP_SCROLL_APPLE_TOGGLE_POSITION) { return GESTURE_APPLE_TOGGLE; }
     /* An explicit aA+BT chord always keeps the original immediate slot action,
      * including during a latched session's temporary aA override.
      */
@@ -97,6 +100,9 @@ static void apply_gesture(void) {
     case GESTURE_MOUSE_TOGGLE:
         (void)tp_mouse_orientation_toggle();
         LOG_INF("Inverted mouse mode toggled");
+        break;
+    case GESTURE_APPLE_TOGGLE:
+        (void)tp_scroll_apple_toggle_active_host();
         break;
     case GESTURE_NONE:
     case GESTURE_SWALLOW:
@@ -160,8 +166,10 @@ static void update_gesture(uint32_t position, bool pressed, int64_t timestamp,
 
     ++gesture.tap_count;
     gesture.release_at = timestamp;
-    if ((gesture.mode == GESTURE_MOUSE_TOGGLE && gesture.tap_count == 2U) ||
-        (gesture.mode != GESTURE_MOUSE_TOGGLE && gesture.tap_count == 3U)) {
+    const bool double_tap = gesture.mode == GESTURE_MOUSE_TOGGLE ||
+                            gesture.mode == GESTURE_APPLE_TOGGLE;
+    if ((double_tap && gesture.tap_count == 2U) ||
+        (!double_tap && gesture.tap_count == 3U)) {
         apply_gesture();
         clear_sequence();
     }

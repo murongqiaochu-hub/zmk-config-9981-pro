@@ -8,6 +8,13 @@
 #include <zephyr/logging/log.h>
 #include <zmk/event_manager.h>
 #include <zmk/events/position_state_changed.h>
+#if IS_ENABLED(CONFIG_ZMK_BLE)
+#include <zmk/ble.h>
+#endif
+#if IS_ENABLED(CONFIG_SETTINGS)
+#include <zephyr/settings/settings.h>
+#include <string.h>
+#endif
 #include "a320_0x57.h"
 #include "trackpad_key_state.h"
 #include "trackpad_scroll_lock.h"
@@ -57,7 +64,8 @@ static int ctrl_listener_cb(const zmk_event_t *eh) {
         LOG_INF("Scroll lock %s (aA double tap)", scroll_keys.latched ? "ON" : "OFF");
     }
     if ((ev->state && ev->position != TP_BLACKBERRY_POSITION &&
-         ev->position != TP_BACK_POSITION && ev->position != TP_MOUSE_TOGGLE_POSITION) ||
+         ev->position != TP_BACK_POSITION && ev->position != TP_MOUSE_TOGGLE_POSITION &&
+         ev->position != TP_SCROLL_APPLE_TOGGLE_POSITION) ||
         ev->position == TP_AA_POSITION) {
         /* Other keys and either aA edge invalidate a partial gesture/shortcut. */
         tp_scroll_gesture_cancel();
@@ -99,6 +107,107 @@ bool tp_mouse_orientation_toggle(void) {
     atomic_set(&mouse_orientation_snapshot, next);
     return next != 0;
 }
+
+/* Learned Apple-scroll host set: keyed by Bluetooth identity-address
+ * fingerprint (never profile/slot index). Toggle is the UPPER F double-tap. */
+#define TP_SCROLL_APPLE_MAX_HOSTS 8U
+#define TP_SCROLL_APPLE_RECORD_VERSION 1U
+#define TP_SCROLL_APPLE_SETTINGS_SUBTREE "bbp9981_scroll"
+#define TP_SCROLL_APPLE_SETTINGS_LEAF "apple_hosts_v1"
+struct tp_scroll_apple_record {
+    uint8_t version;
+    uint8_t count;
+    uint32_t hosts[TP_SCROLL_APPLE_MAX_HOSTS];
+};
+static atomic_t scroll_apple_host_count;
+static atomic_t scroll_apple_hosts[TP_SCROLL_APPLE_MAX_HOSTS];
+
+static void scroll_apple_save(void) {
+#if IS_ENABLED(CONFIG_SETTINGS)
+    struct tp_scroll_apple_record record = {
+        .version = TP_SCROLL_APPLE_RECORD_VERSION,
+        .count = (uint8_t)atomic_get(&scroll_apple_host_count),
+    };
+    for (uint8_t i = 0U; i < record.count; ++i) {
+        record.hosts[i] = (uint32_t)atomic_get(&scroll_apple_hosts[i]);
+    }
+    int ret = settings_save_one(TP_SCROLL_APPLE_SETTINGS_SUBTREE "/" TP_SCROLL_APPLE_SETTINGS_LEAF,
+                                &record, sizeof(record));
+    if (ret < 0) { LOG_WRN("Apple scroll host save failed: %d", ret); }
+#endif
+}
+
+bool tp_scroll_apple_invert_active(void) {
+#if IS_ENABLED(CONFIG_ZMK_BLE)
+    int index = zmk_ble_active_profile_index();
+    if (index < 0) { return false; }
+    const bt_addr_le_t *addr = zmk_ble_profile_address((uint8_t)index);
+    if (addr == NULL || bt_addr_le_cmp(addr, BT_ADDR_LE_ANY) == 0) { return false; }
+    uint32_t fingerprint = tp_scroll_apple_addr_fingerprint(addr->a.val, addr->type);
+    int count = (int)atomic_get(&scroll_apple_host_count);
+    for (int i = 0; i < count; ++i) {
+        if ((uint32_t)atomic_get(&scroll_apple_hosts[i]) == fingerprint) { return true; }
+    }
+#endif
+    return false;
+}
+
+bool tp_scroll_apple_toggle_active_host(void) {
+#if IS_ENABLED(CONFIG_ZMK_BLE)
+    int index = zmk_ble_active_profile_index();
+    if (index < 0) { return false; }
+    const bt_addr_le_t *addr = zmk_ble_profile_address((uint8_t)index);
+    if (addr == NULL || bt_addr_le_cmp(addr, BT_ADDR_LE_ANY) == 0) {
+        LOG_WRN("Apple scroll toggle: active BLE profile is open");
+        return false;
+    }
+    uint32_t fingerprint = tp_scroll_apple_addr_fingerprint(addr->a.val, addr->type);
+    int count = (int)atomic_get(&scroll_apple_host_count);
+    for (int i = 0; i < count; ++i) {
+        if ((uint32_t)atomic_get(&scroll_apple_hosts[i]) == fingerprint) {
+            for (int j = i + 1; j < count; ++j) {
+                atomic_set(&scroll_apple_hosts[j - 1], atomic_get(&scroll_apple_hosts[j]));
+            }
+            atomic_set(&scroll_apple_hosts[count - 1], 0);
+            atomic_set(&scroll_apple_host_count, count - 1);
+            scroll_apple_save();
+            LOG_INF("Apple scroll direction OFF for this host");
+            return false;
+        }
+    }
+    if (count >= (int)TP_SCROLL_APPLE_MAX_HOSTS) {
+        LOG_WRN("Apple scroll host set full");
+        return false;
+    }
+    atomic_set(&scroll_apple_hosts[count], (atomic_val_t)fingerprint);
+    atomic_set(&scroll_apple_host_count, count + 1);
+    scroll_apple_save();
+    LOG_INF("Apple scroll direction ON for this host");
+    return true;
+#else
+    return false;
+#endif
+}
+
+#if IS_ENABLED(CONFIG_SETTINGS)
+static int scroll_apple_settings_set(const char *name, size_t len,
+                                     settings_read_cb read_cb, void *cb_arg) {
+    if (name == NULL || strcmp(name, TP_SCROLL_APPLE_SETTINGS_LEAF) != 0) { return -ENOENT; }
+    struct tp_scroll_apple_record record;
+    if (len != sizeof(record) || read_cb == NULL) { return -EINVAL; }
+    ssize_t n = read_cb(cb_arg, &record, sizeof(record));
+    if (n != (ssize_t)sizeof(record) || record.version != TP_SCROLL_APPLE_RECORD_VERSION ||
+        record.count > TP_SCROLL_APPLE_MAX_HOSTS) { return -EINVAL; }
+    for (uint8_t i = 0U; i < TP_SCROLL_APPLE_MAX_HOSTS; ++i) {
+        atomic_set(&scroll_apple_hosts[i], i < record.count ? (atomic_val_t)record.hosts[i] : 0);
+    }
+    atomic_set(&scroll_apple_host_count, record.count);
+    return 0;
+}
+static int scroll_apple_settings_commit(void) { return 0; }
+SETTINGS_STATIC_HANDLER_DEFINE(bbp9981_scroll_apple, TP_SCROLL_APPLE_SETTINGS_SUBTREE, NULL,
+                               scroll_apple_settings_set, scroll_apple_settings_commit, NULL);
+#endif
 static uint32_t scroll_shoulder_bit(uint32_t position) {
     if (position == TP_LEFT_SHOULDER_POSITION) { return TP_SCROLL_SHOULDER_LEFT_BIT; }
     if (position == TP_RIGHT_SHOULDER_POSITION) { return TP_SCROLL_SHOULDER_RIGHT_BIT; }

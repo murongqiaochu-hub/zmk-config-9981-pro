@@ -1,31 +1,39 @@
 #!/usr/bin/env python3
-"""Static contract for the Apple-host scroll-direction heuristic.
+"""Static contract for the learned Apple-host scroll-direction toggle (v2.3.7).
 
-The classifier is based on the BLE link parameters recorded by the public
-ZMK OS-detection hardware captures (macOS 0/72, iPhone 4/100, Windows 0/200,
-Android/Linux 30/400), NOT on a Bluetooth profile/slot number. This gate
-also refuses accidentally putting a slot-index check into the scroll path.
+v2.3.6's BLE link-parameter heuristic was reported ineffective on the user's
+Mac/iPad. v2.3.7 removes that guess: the user double-taps UPPER F on the host
+to add/remove its Bluetooth identity-address fingerprint in a persistent
+8-host set. No profile/slot index is used.
 """
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HEADER = ROOT / 'config/boards/arm/bbp9981/custom_driver/trackpad_scroll_lock.h'
-A320 = ROOT / 'config/boards/arm/bbp9981/custom_driver/a320_0x57.c'
-SHOULDER = ROOT / 'config/boards/arm/bbp9981/custom_driver/behavior_aa_scroll_shoulder.c'
+DRIVER = ROOT / 'config/boards/arm/bbp9981/custom_driver'
+HEADER = DRIVER / 'trackpad_scroll_lock.h'
+MODE = DRIVER / 'trackpad_mode.c'
+GESTURE = DRIVER / 'behavior_aa_scroll_gesture_key.c'
+A320 = DRIVER / 'a320_0x57.c'
+SHOULDER = DRIVER / 'behavior_aa_scroll_shoulder.c'
 
 
 def check():
     header = HEADER.read_text(encoding='utf-8')
-    assert 'latency <= 4U && timeout > 0U && timeout <= 120U' in header
-    assert 'tp_scroll_apple_invert_active' in header
-    assert 'zmk_ble_active_profile_conn' in header
-    assert 'zmk_ble_active_profile_index' not in header, 'must not bind scroll inversion to a profile slot'
+    assert 'tp_scroll_apple_addr_fingerprint' in header
+    assert 'tp_scroll_apple_toggle_active_host' in header
+    assert 'tp_scroll_apple_from_link_params' not in header, 'v2.3.6 guess must be gone'
+    assert 'TP_SCROLL_APPLE_TOGGLE_POSITION 20u' in header
+    mode = MODE.read_text(encoding='utf-8')
+    assert 'zmk_ble_profile_address' in mode, 'must key learned set by host identity address'
+    assert 'zmk_ble_active_profile_index' in mode, 'only used to obtain the active address, never stored'
+    assert 'scroll_apple_hosts' in mode and 'settings_save_one' in mode
+    gesture = GESTURE.read_text(encoding='utf-8')
+    assert 'GESTURE_APPLE_TOGGLE' in gesture and 'tp_scroll_apple_toggle_active_host' in gesture
     a320 = A320.read_text(encoding='utf-8')
     assert 'scroll_apple_invert' in a320
     assert 'wheel_y = tp_scroll_negate_saturated(wheel_y)' in a320
-    shoulder = SHOULDER.read_text(encoding='utf-8')
-    assert 'tp_scroll_apple_invert_active' in shoulder
-    print('PASS daily scroll apple static guard: link-parameter classifier, active-connection not slot index; both scroll sources wired')
+    assert 'tp_scroll_apple_invert_active' in SHOULDER.read_text(encoding='utf-8')
+    print('PASS daily scroll apple static guard: v2.3.7 learned per-identity toggle, no link-param guess, both scroll sources wired')
 
 
 if __name__ == '__main__':

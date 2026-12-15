@@ -5,10 +5,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#if defined(CONFIG_ZMK_BLE) && CONFIG_ZMK_BLE
-#include <zephyr/bluetooth/conn.h>
-#include <zmk/ble.h>
-#endif
 
 /* Matrix positions: two shoulders, then Call/BlackBerry/trackpad/Back/End. */
 #define TP_LEFT_SHOULDER_POSITION 0u
@@ -20,6 +16,8 @@
 #define TP_ENDCALL_POSITION 6u
 /* Physical M is freed by shifting the five UPPER light controls one key left. */
 #define TP_MOUSE_TOGGLE_POSITION 34u
+/* UPPER F (P20) is otherwise unused: double-tap = toggle Apple scroll direction for current host. */
+#define TP_SCROLL_APPLE_TOGGLE_POSITION 20u
 
 #define TP_SCROLL_SHOULDER_LEFT_BIT 1u
 #define TP_SCROLL_SHOULDER_RIGHT_BIT 2u
@@ -59,31 +57,19 @@ static inline int16_t tp_scroll_negate_saturated(int16_t value) {
     return value == INT16_MIN ? INT16_MAX : (int16_t)-value;
 }
 
-/* Experienced BLE link-parameter heuristic for the Apple hosts (macOS/iPad):
- * real host captures measured macOS latency0/timeout72 and iPhone 4/100;
- * Windows 0/200 and Android/Linux 30/400. It is a heuristic, not OS identity:
- * unknown links stay non-Apple so Android/Windows direction is unchanged.
- */
-static inline bool tp_scroll_apple_from_link_params(uint16_t latency, uint16_t timeout) {
-    return latency <= 4U && timeout > 0U && timeout <= 120U;
+/* Stable per-host fingerprint for the learned Apple-scroll set: FNV-1a over
+ * the 6 address bytes + address type. Stored per Bluetooth identity address,
+ * never by profile/slot index. */
+static inline uint32_t tp_scroll_apple_addr_fingerprint(const uint8_t val[6], uint8_t type) {
+    uint32_t h = 2166136261U;
+    for (uint8_t i = 0U; i < 6U; ++i) { h = (h ^ val[i]) * 16777619U; }
+    return (h ^ type) * 16777619U;
 }
 
-/* True only for the active BLE host when its negotiated link parameters look
- * Apple-like. No profile/slot number is used. USB links cannot be classified here. */
-static inline bool tp_scroll_apple_invert_active(void) {
-#if defined(CONFIG_ZMK_BLE) && CONFIG_ZMK_BLE
-    if (!zmk_ble_active_profile_is_connected()) { return false; }
-    struct bt_conn *conn = zmk_ble_active_profile_conn();
-    if (conn == NULL) { return false; }
-    struct bt_conn_info info;
-    int err = bt_conn_get_info(conn, &info);
-    bt_conn_unref(conn);
-    if (err != 0 || info.type != BT_CONN_TYPE_LE) { return false; }
-    return tp_scroll_apple_from_link_params(info.le.latency, info.le.timeout);
-#else
-    return false;
-#endif
-}
+/* True only when the active BLE host identity was explicitly marked by the
+ * user via the UPPER-F double-tap toggle. Not OS detection, not a slot index. */
+bool tp_scroll_apple_invert_active(void);
+bool tp_scroll_apple_toggle_active_host(void);
 
 /** Apply the selected fixed HID wheel mapping. Preset 1 maps left->up/up->right. */
 static inline void tp_scroll_apply_rotation(uint8_t quadrants, int16_t *hwheel,
