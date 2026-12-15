@@ -7,6 +7,7 @@
 ## 0. v2.3.6 本轮（苹果平台滚轮上下反转）
 
 - 功能源码 `f37e8a0b8cfb37c784b697a27bc4b4e6cbdba0dc`，基线 v2.3.5-daily `01ac6ea` / 功能源 `b173626d0812e62293c4c86fdb8670290e6f2d92`。
+- 构建 `897127b5a0ee854eb2105928337aec1ea155327e` / [Run 49455116904](<https://github.com/murongqiaochu-hub/zmk-config-9981-pro/actions/runs/49455116904>)；UF2 600576B / 1173块，SHA-256 `a3afc04f4096f6ba46d9be92b8ca31161a246f8646c54e3c782a1c9fbe79fc3b`；FLASH 300212B / RAM 84822B。
 - 只改 4 个滚动相关源文件：`trackpad_scroll_lock.h` 加当前 BLE 连接参数判据（latency≤4 且 0<timeout≤120 -> Apple 类），`a320_0x57.c` 在触板滚轮 `wheel_y` 末端取反，`behavior_aa_scroll_shoulder.c` 在 aA 层肩键原生滚轮上/下互换；不按槽位；左右轴、速度、灯光、键位、轻拍、设置不变。
 - 判据来自公开 ZMK OS-detection 抓包样本（macOS 0/72、iPhone 4/100、Windows 0/200、Android/Linux 30/400），是经验式不是 OS 身份识别；只对 BLE 有效，USB 不反转，未实机。
 - 上一版 v2.3.5 的 BLE 重连修复保留；其精确回退件为 600576B / 1173块，SHA-256 `81537e7187f5b173512a40e8c1730596bd058f18769edef88e28bf6004819996`。以下第1节起为 v2.3.5 的版本记录，保留历史。

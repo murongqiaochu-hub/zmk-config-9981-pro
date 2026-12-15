@@ -1,3 +1,10 @@
+# v2.3.6-daily 苹果平台滚轮上下反转（2026-12-15）
+
+- 用户反馈 Mac/iPad 滚轮上下相反，要求针对苹果平台反转、Android/Windows 不变且不绑定槽位。功能源码`f37e8a0b8cfb37c784b697a27bc4b4e6cbdba0dc`，基线 v2.3.5-daily `01ac6ea`，分支`codex/keymouse-scroll-apple-20261215`。
+- 仅改4个滚动源文件：当前BLE连接`latency<=4 && 0<timeout<=120`判Apple类（公开抓包样本macOS0/72、iPhone4/100；Windows0/200、Android30/400不匹配）；触板滚轮最终`wheel_y`取反；aA层肩键原生滚轮上/下互换；不按槽位；左右轴/速度/灯光/键位/轻拍/设置不变；只对BLE有效；经验判据非OS身份，未实机。
+- 构建`897127b5a0ee854eb2105928337aec1ea155327e` / [Run49455116904](<https://github.com/murongqiaochu-hub/zmk-config-9981-pro/actions/runs/49455116904>) regression+build成功；UF2 600576B / 1173块，SHA-256 `a3afc04f4096f6ba46d9be92b8ca31161a246f8646c54e3c782a1c9fbe79fc3b`；FLASH300212B/RAM84822B。精确回退v2.3.5-daily（SHA`81537e7187f5b173512a40e8c1730596bd058f18769edef88e28bf6004819996`）。
+- 说明书v2.3.6.1同批同步（第6/19/21/23/25章），PDF/Word/离线HTML/四图同批导出。未刷写、未实机；不推稳定/发布分支、不自动归档、不清配对/擦settings/改主机。
+
 # v2.3.5-daily BLE 重连修复（2026-12-10）
 
 - 用户2026-12-10报告Mac蓝牙可见`bbp9981`但点连接一直转圈；此前清过四个槽并在Mac取消配对，一次重启恢复、之后再重启又断。根因是v2.3.4-daily所用Zephyr v3.5.0+zmk-fixes的`CONFIG_BT_CTLR_ASSERT_OVERHEAD_START=y`（隐藏Advanced features符号）；清槽/重配对的NVS/flash页擦除可令`lll_peripheral.c`无线电准备延迟走致命断言。上游ZMK issue #3331同场景记录修复。
