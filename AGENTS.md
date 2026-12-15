@@ -3,7 +3,7 @@
 ## 当前合同：v2.3.7-daily 苹果滚轮按主机学习（2026-12-15）
 
 - 用户反馈 v2.3.6 的 link 参数自动判据刷入后无效，已废弃；改为不按槽位的按主机学习：aA/UPPER 层快速双击 F/P20，按蓝牙身份地址指纹加入/移出 Apple 滚轮反转集合（NVS 持久，最多8台）。集合内主机触板滚轮+aA层肩键滚轮上下轴取反；左右轴/速度/灯光/键位/轻拍/设置不变；Android/Windows不加入就不变；USB不参与。
-- 功能源码`2ed3267e8111f8f7f276a7f8c3da85b4696e1279`，基线 v2.3.6 `8be676b`；改动在 `trackpad_scroll_lock.h`/`trackpad_mode.c`/`behavior_aa_scroll_gesture_key.c` 与既有 a320/肩键调用；新增/更新 `daily_scroll_apple_guard`。同批同步说明书 v2.3.7.1+manifest；精确回退 v2.3.6（SHA `a3afc04f4096f6ba46d9be92b8ca31161a246f8646c54e3c782a1c9fbe79fc3b`）。未刷写未实机。
+- 功能源码`7d3544c6900b0497fb668fe23335a9da7832dc46`，基线 v2.3.6 `8be676b`；改动在 `trackpad_scroll_lock.h`/`trackpad_mode.c`/`behavior_aa_scroll_gesture_key.c` 与既有 a320/肩键调用；新增/更新 `daily_scroll_apple_guard`。同批同步说明书 v2.3.7.1+manifest；精确回退 v2.3.6（SHA `a3afc04f4096f6ba46d9be92b8ca31161a246f8646c54e3c782a1c9fbe79fc3b`）。未刷写未实机。
 
 ## 当前合同：v2.3.6-daily 苹果平台滚轮上下反转（2026-12-15）
 

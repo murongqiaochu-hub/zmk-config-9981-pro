@@ -124,7 +124,7 @@ def main():
  hardware=check_hardware(config,(z/'zephyr.dts').read_text())
  from elftools.elf.elffile import ELFFile
  with (z/'zmk.elf').open('rb') as stream:image=Image(ELFFile(stream))
- functional_source='2ed3267e8111f8f7f276a7f8c3da85b4696e1279'
+ functional_source='7d3544c6900b0497fb668fe23335a9da7832dc46'
  result=dict(version='v2.3.7-daily',functional_source=functional_source,source_commit=a.commit,source_run=a.run_id,source_files_verified=source_count,device_tested=False,registered=check_elf(image),pnp=check_pnp(image,config,1),uf2=check_uf2_matches(image,(z/'zmk.uf2').read_bytes()),hardware=hardware,compile_units=check_commands(json.loads((a.build/'compile_commands.json').read_text()),a.stage),limitation='Software/ARM only. No physical BLE acceptance. GATT database hash changes after removal; no pairing/settings erase performed.')
  a.out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()

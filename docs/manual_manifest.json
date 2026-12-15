@@ -1,17 +1,17 @@
 {
   "manual_version": "2.3.7.1",
   "manual_date": "2026-12-15",
-  "updated": "2026-12-15T11:57:44+08:00",
-  "source_commit": "2ed3267e8111f8f7f276a7f8c3da85b4696e1279",
-  "reference_delivery_commit": "6cf2bcc0787bad701a69a6d6226f0a73e0d98423",
-  "source_run": 49458456123,
+  "updated": "2026-12-15T12:07:32+08:00",
+  "source_commit": "7d3544c6900b0497fb668fe23335a9da7832dc46",
+  "reference_delivery_commit": null,
+  "source_run": null,
   "device_tested": false,
   "review_note": "v2.3.7-daily废止v2.3.6 link参数猜判据，改按主机身份地址指纹学习（aA/UPPER双击F/P20加入/移出，NVS持久最多8台）；集合内触板滚轮+aA层肩键滚轮上下轴取反；不按槽位，Android/Windows不加不变；新增更新daily_scroll_apple_guard。",
   "manual": "docs/9981Pro_使用说明书.md",
-  "manual_sha256": "66d4613a4b9500e01dfb415ac48588361d10305cac93aed37a8fae9474ca5c09",
+  "manual_sha256": "3dd920e75ea5f97a58776eadd191c19240520b74376413430d0a6686df08cef4",
   "source_sha256": {
     "config/bbp9981.conf": "1c60b44bb5551fd01708a6d3970fd6b3bb5c88c339809ff64b8966f6e3a93ffc",
-    "config/bbp9981.keymap": "e6623d496f2975e5669dd66cd2a029f4d75caafd0e8fc5f92b2432f240ab5f10",
+    "config/bbp9981.keymap": "6245d2238ff7bf49e0257a70d8ce291c195c812b52759d9472544dce3603579d",
     "config/boards/arm/bbp9981/CMakeLists.txt": "43ae73e23f524024be577373cacc29d11652c2f749c0b38203b148c6770085f8",
     "config/boards/arm/bbp9981/Kconfig.board": "e3ed4e49855b10522d73fd709d146050c55effff2a4184c0361969055038e03e",
     "config/boards/arm/bbp9981/Kconfig.defconfig": "d6771e788979213b86239e65d396af48482ba7106611fc69c37c15cc815f5fe8",
@@ -19,7 +19,7 @@
     "config/boards/arm/bbp9981/bbp9981-layouts.dtsi": "36030cfde4652dc1e862065f436884acb23fdc54431ca66f480c07e6132b3eaf",
     "config/boards/arm/bbp9981/bbp9981-pinctrl.dtsi": "19d74b30f8af4d6a230499634690f83bdae6c0b8b01b01d16a1f9c5fbd5a0bff",
     "config/boards/arm/bbp9981/bbp9981.dts": "edbea3fdd93a4521df2f96c0e111ce33617afe67a14d0e38e7a3187714086756",
-    "config/boards/arm/bbp9981/bbp9981.keymap": "d9fad04bd01c54dfbe3de0650a1cdc4695ca2e8ca8e7425145f1075c6ac0c5fe",
+    "config/boards/arm/bbp9981/bbp9981.keymap": "839be4377be9f6a2f9fde4c2379a9a103d785e9c407f8bd01bb57ab93845f529",
     "config/boards/arm/bbp9981/bbp9981.yaml": "a1f91d210f5eaaa10addd23d867d355fa58a024f8a9b57e2ea48cc8641833980",
     "config/boards/arm/bbp9981/bbp9981.zmk.yml": "80da784db6ded4226c6a1f2278e383c20c60253433691236c7bc454497139e6d",
     "config/boards/arm/bbp9981/bbp9981_defconfig": "108826c86ef1966144219426e8236b6323afd9913333580c803dc967837e4cf0",
@@ -194,7 +194,7 @@
       "&kp LEFT",
       "&kp DOWN",
       "&kp RIGHT",
-      "&none",
+      "&aa_scroll_gesture_key",
       "&kp BSLH",
       "&kp AMPS",
       "&kp LBRC",
@@ -265,7 +265,7 @@
   "diagrams_sha256": {
     "docs/说明书图示/01_普通层.svg": "b575b7071b083987d94070f4c570b27063bd66761b1967e9bc02219b8ed58205",
     "docs/说明书图示/02_SYM层.svg": "5f65044902480f660cd2646a3d079ccd40a41a78797e5acacfbdbdbd72f4ab37",
-    "docs/说明书图示/03_aA层.svg": "eb287db809227b5baff6169e878b8534baaa4c6da23a15e0967db27f1b7c510f",
+    "docs/说明书图示/03_aA层.svg": "828b60766ea97bff02e6b55e7546988f44c8a054d5d5a29cac081415f9b65c9b",
     "docs/说明书图示/04_MEDIA层.svg": "75d5016c094ed5fd142926372a1af5eff450cf347db11a6d4c1614fae2798156"
   }
 }
