@@ -33,7 +33,14 @@ def check():
     assert 'scroll_apple_invert' in a320
     assert 'wheel_y = tp_scroll_negate_saturated(wheel_y)' in a320
     assert 'tp_scroll_apple_invert_active' in SHOULDER.read_text(encoding='utf-8')
-    print('PASS daily scroll apple static guard: v2.3.7 learned per-identity toggle, no link-param guess, both scroll sources wired')
+    # The UPPER F/P20 key must actually invoke the gesture behavior, not &none.
+    import re as _re
+    for kp in [ROOT / 'config/bbp9981.keymap', ROOT / 'config/boards/arm/bbp9981/bbp9981.keymap']:
+        text = kp.read_text(encoding='utf-8')
+        block = _re.search(r'upper_layer\s*\{.*?bindings\s*=\s*<(.*?)>;', text, _re.S).group(1)
+        items = [' '.join(x.split()) for x in _re.findall(r'&[^&]+', block)]
+        assert len(items) == 42 and items[20] == '&aa_scroll_gesture_key', (kp, items[20])
+    print('PASS daily scroll apple static guard: v2.3.7 learned per-identity toggle, no link-param guess, both scroll sources wired, UPPER P20 bound')
 
 
 if __name__ == '__main__':

@@ -200,7 +200,12 @@ def check_keymap(path, data):
     assert historic['media_layer'] == MEDIA, 'pre-controller provenance disagrees'
     assert hashlib.sha256('\n'.join(MEDIA).encode()).hexdigest() == MEDIA_SHA256
     for name in LAYER_NAMES[:3]:
-        assert actual[name] == previous[name], (path, name, '126 bindings must not change')
+        if name == 'upper_layer':
+            assert actual[name][:20] == previous[name][:20], (path, 'upper prefix drift')
+            assert actual[name][20] == '&aa_scroll_gesture_key', (path, 'v2.3.7 upper F/P20 binding missing')
+            assert actual[name][21:] == previous[name][21:], (path, 'upper suffix drift')
+        else:
+            assert actual[name] == previous[name], (path, name, '126 bindings must not change')
     assert actual['media_layer'] == MEDIA, (path, 'MEDIA must restore exactly P35/P40/P41 exits')
     node = b'''        gamepad: gamepad {
             compatible = "zmk,behavior-gamepad";
@@ -209,8 +214,12 @@ def check_keymap(path, data):
         };
 '''
     original = replace_once(original, node, b'')
+    original = replace_once(original, b'F is unused in UPPER.',
+                            b'F/P20 in UPPER: double-tap = learned Apple scroll toggle.')
     # Permit only formatting/comments inside this restored MEDIA block, not
     # other nodes, parameters, Kconfig gates, layer definitions or any old byte.
+    original = replace_once(original, b'    &kp LEFT     &kp DOWN   &kp RIGHT   &none              &kp BSLH      &kp AMPS         &kp LBRC         &kp RBRC        &kp CARET        &kp BSPC\n',
+                            b'    &kp LEFT     &kp DOWN   &kp RIGHT   &aa_scroll_gesture_key &kp BSLH      &kp AMPS         &kp LBRC         &kp RBRC        &kp CARET        &kp BSPC\n')
     original = replace_once(original, layer_block(original, 'media_layer'), b'MEDIA_RESTORED')
     after = replace_once(data, layer_block(data, 'media_layer'), b'MEDIA_RESTORED')
     assert after == original, (path, 'out-of-MEDIA byte drift')
