@@ -51,8 +51,9 @@ void tp_scroll_rotation_select(uint8_t orientation) {
 
 static const struct zmk_behavior_binding *native_binding(
     const struct zmk_behavior_binding *binding) {
-    if (binding->param1 == SCRL_UP) { return &native_scroll_up; }
-    if (binding->param1 == SCRL_DOWN) { return &native_scroll_down; }
+    const bool invert = tp_scroll_apple_invert_active();
+    if (binding->param1 == SCRL_UP) { return invert ? &native_scroll_down : &native_scroll_up; }
+    if (binding->param1 == SCRL_DOWN) { return invert ? &native_scroll_up : &native_scroll_down; }
     return NULL;
 }
 

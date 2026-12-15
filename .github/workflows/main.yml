@@ -1,11 +1,11 @@
-name: Build and verify daily BLE reconnect firmware
+name: Build and verify daily Apple scroll firmware
 on: [workflow_dispatch]
 permissions:
   contents: read
 
 jobs:
   regression:
-    if: github.repository == 'murongqiaochu-hub/zmk-config-9981-pro' && github.ref == 'refs/heads/codex/keymouse-daily-ble-reconnect-20261210'
+    if: github.repository == 'murongqiaochu-hub/zmk-config-9981-pro' && github.ref == 'refs/heads/codex/keymouse-scroll-apple-20261215'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

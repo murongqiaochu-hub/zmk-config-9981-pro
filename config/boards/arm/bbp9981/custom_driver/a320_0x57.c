@@ -70,6 +70,7 @@ static uint32_t last_scroll_snapshot;
 static bool last_scroll_locked;
 static bool last_shoulder_slow;
 static uint8_t last_scroll_rotation;
+static bool last_scroll_apple_invert;
 static struct tp_pointer_state cursor_motion;
 static uint32_t last_cursor_speed_snapshot;
 #ifdef CONFIG_BBP9981_CURSOR_SPEED
@@ -260,6 +261,7 @@ static void a320_poll_work_handler(struct k_work *work) {
     bool shoulder_slow = scroll_locked &&
                           tp_mode_shoulder_snapshot() != 0U;
     uint8_t scroll_rotation = tp_scroll_rotation_quadrants();
+    bool scroll_apple_invert = tp_scroll_apple_invert_active();
     uint32_t speed = tp_mode_speed_snapshot();
     bool slow_pointer = (speed & 1U) != 0;
 #ifdef CONFIG_BBP9981_CURSOR_SPEED
@@ -297,6 +299,11 @@ static void a320_poll_work_handler(struct k_work *work) {
         /* A new orientation must not inherit partial motion or odd half-speed notches. */
         tp_scroll_reset(&scroll_motion);
         last_scroll_rotation = scroll_rotation;
+    }
+    if (scroll_apple_invert != last_scroll_apple_invert) {
+        /* A host class change is a new scroll epoch: never carry accumulated motion. */
+        tp_scroll_reset(&scroll_motion);
+        last_scroll_apple_invert = scroll_apple_invert;
     }
     if (speed != last_cursor_speed_snapshot) {
         tp_pointer_reset(&cursor_motion);
@@ -358,6 +365,7 @@ static void a320_poll_work_handler(struct k_work *work) {
                 int16_t wheel_x, wheel_y;
                 if (tp_scroll_push(&scroll_motion, dx, dy, now, threshold, scroll_locked,
                                    scroll_rotation, shoulder_slow, &wheel_x, &wheel_y)) {
+                    if (scroll_apple_invert) { wheel_y = tp_scroll_negate_saturated(wheel_y); }
                     a320_report_rel(dev, INPUT_REL_HWHEEL, wheel_x, false, K_FOREVER);
                     a320_report_rel(dev, INPUT_REL_WHEEL, wheel_y, true, K_FOREVER);
                 }

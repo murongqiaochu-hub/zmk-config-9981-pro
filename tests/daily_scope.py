@@ -160,6 +160,25 @@ def expected_nonkeymap(path):
                             b'# Slice nRF52 flash page erase so NVS bond/profile writes cannot block the\n'
                             b'# BLE radio long enough to trigger the late-prepare path.\n'
                             b'CONFIG_SOC_FLASH_NRF_PARTIAL_ERASE=y\n')
+    # v2.3.6: Apple-host vertical scroll inversion (no profile/slot indices).
+    if path == DRIVER + 'a320_0x57.c':
+        data = replace_once(data, b'static uint8_t last_scroll_rotation;\n',
+                            b'static uint8_t last_scroll_rotation;\nstatic bool last_scroll_apple_invert;\n')
+        data = replace_once(data, b'    uint8_t scroll_rotation = tp_scroll_rotation_quadrants();\n',
+                            b'    uint8_t scroll_rotation = tp_scroll_rotation_quadrants();\n    bool scroll_apple_invert = tp_scroll_apple_invert_active();\n')
+        data = replace_once(data, b'        tp_scroll_reset(&scroll_motion);\n        last_scroll_rotation = scroll_rotation;\n    }\n',
+                            b'        tp_scroll_reset(&scroll_motion);\n        last_scroll_rotation = scroll_rotation;\n    }\n    if (scroll_apple_invert != last_scroll_apple_invert) {\n        /* A host class change is a new scroll epoch: never carry accumulated motion. */\n        tp_scroll_reset(&scroll_motion);\n        last_scroll_apple_invert = scroll_apple_invert;\n    }\n')
+        data = replace_once(data, b'                                   scroll_rotation, shoulder_slow, &wheel_x, &wheel_y)) {\n                    a320_report_rel(dev, INPUT_REL_HWHEEL, wheel_x, false, K_FOREVER);\n',
+                            b'                                   scroll_rotation, shoulder_slow, &wheel_x, &wheel_y)) {\n                    if (scroll_apple_invert) { wheel_y = tp_scroll_negate_saturated(wheel_y); }\n                    a320_report_rel(dev, INPUT_REL_HWHEEL, wheel_x, false, K_FOREVER);\n')
+    elif path == DRIVER + 'behavior_aa_scroll_shoulder.c':
+        data = replace_once(data, b'    if (binding->param1 == SCRL_UP) { return &native_scroll_up; }\n    if (binding->param1 == SCRL_DOWN) { return &native_scroll_down; }\n',
+                            b'    const bool invert = tp_scroll_apple_invert_active();\n    if (binding->param1 == SCRL_UP) { return invert ? &native_scroll_down : &native_scroll_up; }\n    if (binding->param1 == SCRL_DOWN) { return invert ? &native_scroll_up : &native_scroll_down; }\n')
+    elif path == DRIVER + 'trackpad_scroll_lock.h':
+        data = replace_once(data, b'#include <stdint.h>\n',
+                            b'#include <stdint.h>\n\n#if defined(CONFIG_ZMK_BLE) && CONFIG_ZMK_BLE\n#include <zephyr/bluetooth/conn.h>\n#include <zmk/ble.h>\n#endif\n')
+        anchor = b'    return value == INT16_MIN ? INT16_MAX : (int16_t)-value;\n}\n'
+        add = anchor + b'\n/* Experienced BLE link-parameter heuristic for the Apple hosts (macOS/iPad):\n * real host captures measured macOS latency0/timeout72 and iPhone 4/100;\n * Windows 0/200 and Android/Linux 30/400. It is a heuristic, not OS identity:\n * unknown links stay non-Apple so Android/Windows direction is unchanged.\n */\nstatic inline bool tp_scroll_apple_from_link_params(uint16_t latency, uint16_t timeout) {\n    return latency <= 4U && timeout > 0U && timeout <= 120U;\n}\n\n/* True only for the active BLE host when its negotiated link parameters look\n * Apple-like. No profile/slot number is used. USB links cannot be classified here. */\nstatic inline bool tp_scroll_apple_invert_active(void) {\n#if defined(CONFIG_ZMK_BLE) && CONFIG_ZMK_BLE\n    if (!zmk_ble_active_profile_is_connected()) { return false; }\n    struct bt_conn *conn = zmk_ble_active_profile_conn();\n    if (conn == NULL) { return false; }\n    struct bt_conn_info info;\n    int err = bt_conn_get_info(conn, &info);\n    bt_conn_unref(conn);\n    if (err != 0 || info.type != BT_CONN_TYPE_LE) { return false; }\n    return tp_scroll_apple_from_link_params(info.le.latency, info.le.timeout);\n#else\n    return false;\n#endif\n}\n'
+        data = replace_once(data, anchor, add)
     return data
 
 

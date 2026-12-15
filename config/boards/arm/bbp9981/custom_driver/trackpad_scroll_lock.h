@@ -5,6 +5,11 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#if defined(CONFIG_ZMK_BLE) && CONFIG_ZMK_BLE
+#include <zephyr/bluetooth/conn.h>
+#include <zmk/ble.h>
+#endif
+
 /* Matrix positions: two shoulders, then Call/BlackBerry/trackpad/Back/End. */
 #define TP_LEFT_SHOULDER_POSITION 0u
 #define TP_RIGHT_SHOULDER_POSITION 1u
@@ -52,6 +57,32 @@ bool tp_mouse_orientation_toggle(void);
 
 static inline int16_t tp_scroll_negate_saturated(int16_t value) {
     return value == INT16_MIN ? INT16_MAX : (int16_t)-value;
+}
+
+/* Experienced BLE link-parameter heuristic for the Apple hosts (macOS/iPad):
+ * real host captures measured macOS latency0/timeout72 and iPhone 4/100;
+ * Windows 0/200 and Android/Linux 30/400. It is a heuristic, not OS identity:
+ * unknown links stay non-Apple so Android/Windows direction is unchanged.
+ */
+static inline bool tp_scroll_apple_from_link_params(uint16_t latency, uint16_t timeout) {
+    return latency <= 4U && timeout > 0U && timeout <= 120U;
+}
+
+/* True only for the active BLE host when its negotiated link parameters look
+ * Apple-like. No profile/slot number is used. USB links cannot be classified here. */
+static inline bool tp_scroll_apple_invert_active(void) {
+#if defined(CONFIG_ZMK_BLE) && CONFIG_ZMK_BLE
+    if (!zmk_ble_active_profile_is_connected()) { return false; }
+    struct bt_conn *conn = zmk_ble_active_profile_conn();
+    if (conn == NULL) { return false; }
+    struct bt_conn_info info;
+    int err = bt_conn_get_info(conn, &info);
+    bt_conn_unref(conn);
+    if (err != 0 || info.type != BT_CONN_TYPE_LE) { return false; }
+    return tp_scroll_apple_from_link_params(info.le.latency, info.le.timeout);
+#else
+    return false;
+#endif
 }
 
 /** Apply the selected fixed HID wheel mapping. Preset 1 maps left->up/up->right. */
